@@ -1,0 +1,240 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./theme.css";
+
+/* The page column: full width with the gutter at both edges (`--gutter` in theme.css). */
+@utility container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 120rem;
+  padding-inline: var(--gutter);
+}
+
+/*
+ * The space between a page's content and the footer. Put it on the element that holds the page's blocks.
+ * When the last block is a grey or black band, the band meets the footer with no strip of paper between.
+ */
+@utility page-end {
+  padding-bottom: 6rem;
+
+  @media (width >= 48rem) {
+    padding-bottom: 8rem;
+  }
+
+  &:has(> :last-child:is(.tone-band, .tone-dark)) {
+    padding-bottom: 0;
+  }
+}
+
+/*
+ * Two equal columns from medium screens up, one column below. Add the row gap: `split gap-y-8`.
+ * The columns are `--gap` apart. The split is a size container, so the parts in it can measure it.
+ * It sets `--fit` for one column (see fit-column), so a heading in either column fits its column.
+ */
+@utility split {
+  container-type: inline-size;
+  display: grid;
+  /* `minmax(0, 1fr)`, not the default `auto`: a long link in a column must not widen the column. */
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--gap);
+  --fit: calc(100cqi * 0.13);
+
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --fit: calc((100cqi - var(--gap)) / 2 * 0.13);
+  }
+}
+
+/*
+ * A column with a text-display or text-title heading in it, where the column is not in a `split`.
+ * The column is a size container. `--fit` is 13% of its width: twelve capitals of Lateral are
+ * about 7.5em wide, so a twelve-letter word fits on one line. The heading roles stay at or under it.
+ */
+@utility fit-column {
+  container-type: inline-size;
+  --fit: calc(100cqi * 0.13);
+}
+
+/*
+ * One column of a two-column grid stays in view below the header while the other column scrolls.
+ * Use it with a breakpoint, `md:sticky-below-header`, and `items-start` on the grid.
+ */
+@utility sticky-below-header {
+  position: sticky;
+  top: calc(var(--header-height) + 2.5rem);
+}
+
+@layer components {
+  /*
+   * The header is paper with ink text. Over a dark section or a photo (`data-header-tone="dark"`)
+   * it turns transparent with paper text. Before the page script runs, CSS guesses from the
+   * first section on the page; after that, the header's `data-over-dark` decides.
+   */
+  .site-header {
+    background-color: var(--background);
+    color: var(--foreground);
+    transition:
+      background-color 300ms var(--ease-out),
+      color 300ms var(--ease-out);
+  }
+
+  .site-header[data-over-dark="true"],
+  html:has(
+      #content > [data-header-tone="dark"]:first-child,
+      #content > :first-child > [data-header-tone="dark"]:first-child
+    )
+    .site-header:not([data-over-dark]) {
+    --background: var(--night);
+    --foreground: var(--paper);
+    --muted-foreground: oklch(0.975 0.002 67 / 0.7);
+    --border: oklch(0.975 0.002 67 / 0.4);
+    --ring: oklch(0.975 0.002 67 / 0.5);
+    background-color: transparent;
+  }
+
+  /*
+   * The hero photo starts inside the page edges and opens to full width over the first
+   * 60% of a screen of scrolling. It runs on the scroll position, so it costs no script.
+   * Browsers without scroll timelines, and visitors who ask for less motion, see it full width.
+   */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-media {
+        animation: hero-open linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 60vh;
+      }
+    }
+  }
+
+  @keyframes hero-open {
+    from {
+      clip-path: inset(0 var(--gutter));
+    }
+    to {
+      clip-path: inset(0 0);
+    }
+  }
+
+  /*
+   * The mobile menu: a native <dialog> that slides in from the right.
+   * Opening uses the drawer curve over 320 ms. Closing is faster (200 ms ease-out),
+   * because the visitor has already decided. Reduced motion: fade only, no slide.
+   */
+  .drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    height: 100dvh;
+    max-height: none;
+    width: min(36rem, 100vw);
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: var(--background);
+    color: var(--foreground);
+    transform: translateX(100%);
+    transition:
+      transform 200ms var(--ease-out),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+
+  .drawer[open] {
+    transform: translateX(0);
+    transition-duration: 320ms;
+    transition-timing-function: var(--ease-drawer);
+
+    @starting-style {
+      transform: translateX(100%);
+    }
+  }
+
+  .drawer::backdrop {
+    background: rgb(0 0 0 / 0);
+    transition:
+      background-color 200ms ease,
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+
+  .drawer[open]::backdrop {
+    background: rgb(0 0 0 / 0.4);
+
+    @starting-style {
+      background: rgb(0 0 0 / 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .drawer {
+      transform: none;
+      opacity: 0;
+      transition:
+        opacity 200ms ease,
+        overlay 200ms allow-discrete,
+        display 200ms allow-discrete;
+    }
+
+    .drawer[open] {
+      transform: none;
+      opacity: 1;
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    /* Nothing is bold on this site. The browser may not fake a bold face either. */
+    font-synthesis-weight: none;
+    /*
+     * A word or link too long for its line breaks rather than widening the page (a Spotify link in
+     * an event text from SERVOS). Shorter words wrap as usual.
+     */
+    overflow-wrap: break-word;
+  }
+
+  b,
+  strong,
+  th,
+  dt,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  optgroup {
+    font-weight: 400;
+  }
+
+  body {
+    @apply bg-background font-sans text-body text-foreground antialiased;
+  }
+
+  /* No page scroll behind an open dialog (the mobile menu). */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}

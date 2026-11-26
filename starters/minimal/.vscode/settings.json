@@ -1,0 +1,23 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.oxc": "explicit"
+  },
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "tailwindCSS.experimental.configFile": "src/styles/app.css",
+  "tailwindCSS.classFunctions": ["cn", "cva"],
+  "files.readonlyInclude": {
+    "src/routeTree.gen.ts": true,
+    "src/sanity/types.ts": true
+  },
+  "search.exclude": {
+    "src/routeTree.gen.ts": true,
+    "src/sanity/types.ts": true,
+    ".sanity": true,
+    ".tanstack": true,
+    "dist": true
+  }
+}

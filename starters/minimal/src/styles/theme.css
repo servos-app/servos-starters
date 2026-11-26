@@ -1,0 +1,266 @@
+/*
+ * Restyle the site here: font, colours, corners, spacing, type roles and motion.
+ * The SERVOS kit components read the same tokens and roles, so a change here also
+ * changes the booking pages and the cart.
+ *
+ * The look: one grotesk at one weight, big uppercase headings with tight spacing,
+ * warm off-white paper, near-black ink, black sections for contrast, square photos,
+ * thin outlined pill buttons, 1px lines. Photography carries the colour.
+ */
+
+/*
+ * Font: Lateral, the SERVOS typeface, at one weight (400). The file is in src/styles/fonts/.
+ * Change font: add an @font-face for the new files and change --font-sans below.
+ */
+@font-face {
+  font-family: "Lateral";
+  src: url("./fonts/Lateral-StandardRegular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: oklch(0.975 0.002 67);
+  --band: oklch(0.944 0.005 95);
+  --ink: oklch(0.276 0 0);
+  --night: oklch(0.16 0 0);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--band);
+  --secondary-foreground: var(--ink);
+  --muted: var(--band);
+  --muted-foreground: oklch(0.276 0 0 / 0.62);
+  --accent: var(--band);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.52 0.18 28);
+  /* Lines are the ink colour at low strength, so they sit right on any surface. */
+  --border: oklch(0.276 0 0 / 0.2);
+  --input: oklch(0.276 0 0 / 0.45);
+  --ring: oklch(0.276 0 0 / 0.5);
+
+  /* Square corners everywhere. Buttons are pills. */
+  --radius: 0rem;
+  --button-radius: 3.125rem;
+
+  /* Page edge and grid gap. */
+  --gutter: clamp(1.25rem, 3.5vw, 3.75rem);
+  --gap: clamp(1.25rem, 1.75vw, 1.875rem);
+
+  /* The fixed header's height. Main content starts below it; full-width photos slide under it. */
+  --header-height: 4.25rem;
+}
+
+/* Black sections: the hero, dark modules, the footer, the menu. Use the class `tone-dark`. */
+@utility tone-dark {
+  --background: var(--night);
+  --foreground: var(--paper);
+  --card: var(--night);
+  --card-foreground: var(--paper);
+  --popover: var(--night);
+  --popover-foreground: var(--paper);
+  --primary: var(--paper);
+  --primary-foreground: var(--night);
+  --secondary: oklch(0.22 0 0);
+  --secondary-foreground: var(--paper);
+  --muted: oklch(0.22 0 0);
+  --muted-foreground: oklch(0.975 0.002 67 / 0.6);
+  --accent: oklch(0.22 0 0);
+  --accent-foreground: var(--paper);
+  --border: oklch(0.975 0.002 67 / 0.22);
+  --input: oklch(0.975 0.002 67 / 0.45);
+  --ring: oklch(0.975 0.002 67 / 0.5);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/*
+ * A light grey band, for short facts and booking between sections. Use the class `tone-band`.
+ * `secondary`, `muted` and `accent` go one step darker than the band, so a selected row and a
+ * skeleton still show on it.
+ */
+@utility tone-band {
+  --background: var(--band);
+  --card: var(--band);
+  --secondary: oklch(0.912 0.006 95);
+  --muted: oklch(0.912 0.006 95);
+  --accent: oklch(0.912 0.006 95);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Every radius follows --radius, so 0 makes every corner square. */
+  --radius-xs: calc(var(--radius) * 0.25);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --radius-button: var(--button-radius);
+
+  /* `px-gutter` for the page edge, `gap-grid` between columns and cards. */
+  --spacing-gutter: var(--gutter);
+  --spacing-grid: var(--gap);
+  --spacing-header-height: var(--header-height);
+  --color-night: var(--night);
+  --color-paper: var(--paper);
+  --color-band: var(--band);
+}
+
+@theme {
+  --font-sans: "Lateral", ui-sans-serif, system-ui, sans-serif;
+
+  /*
+   * Motion. These replace Tailwind's built-in curves, which are too soft.
+   * ease-out: things that enter or exit, and press feedback (the `ease-out` class).
+   * ease-in-out: things that move or morph on screen.
+   * ease-drawer: drawers and sheets.
+   */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Entry once per page view. Reduced motion gets the fade only. */
+  --animate-rise: rise 640ms var(--ease-out) both;
+  --animate-fade: fade 320ms ease both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/*
+ * Type roles. Components use these names, never raw sizes, so a new look changes them here.
+ * Sizes are fluid: they grow with the screen between a minimum and a maximum.
+ * Every role uses weight 400. Hierarchy comes from size and case, not from bold.
+ *
+ * The heading roles (display, title, heading, subtitle) are trimmed: their box starts at the top of
+ * the capitals and ends at the baseline (`text-box`). So `mt-4` under a photo is 16px to the capitals,
+ * and the top of a heading lines up with the top of the photo or line next to it. Browsers without
+ * `text-box` keep the full line box: the spacing is a little larger there, and nothing breaks.
+ * Running text is not trimmed. Use `text-trim` for a one-line label that sits on a heading or value.
+ */
+
+/*
+ * The one big heading at the top of a page. Two caps keep every word on one line:
+ * - `--fit`, from `split` or `fit-column` (app.css): small enough for a word of twelve capitals.
+ * - `--fit-word`, set by <FitHeadings /> (components/ui/fit-headings.tsx) on a heading with a longer
+ *   word. It may go under the minimum size: a whole word matters more than the minimum.
+ * Before the script runs, a word that is still too long breaks (`overflow-wrap` on html, app.css).
+ */
+@utility text-display {
+  font-size: min(clamp(2.75rem, min(1.2rem + 5.2vw, var(--fit, 100vw)), 6.25rem), var(--fit-word, 100vw));
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+  text-transform: uppercase;
+  text-box: trim-both cap alphabetic;
+}
+
+/* Section headings: "Our rooms", "Book now". Every word stays on one line, like text-display. */
+@utility text-title {
+  font-size: min(clamp(2.25rem, min(1.3rem + 3.2vw, var(--fit, 100vw)), 4.25rem), var(--fit-word, 100vw));
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+  text-transform: uppercase;
+  text-box: trim-both cap alphabetic;
+}
+
+/* Big words that are not section headings: facts in a band, prices, offering names on their page. */
+@utility text-heading {
+  font-size: clamp(1.625rem, 1.3rem + 1vw, 2.1875rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  text-box: trim-both cap alphabetic;
+}
+
+/* Card titles and step headings, in capitals. */
+@utility text-subtitle {
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  text-transform: uppercase;
+  text-box: trim-both cap alphabetic;
+}
+
+/* Running text. */
+@utility text-body {
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+/* Buttons, form values, captions, card text, navigation. */
+@utility text-small {
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+/* Labels above fields and above card titles: "Arrival date", "Nightlife". */
+@utility text-micro {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+/* Trims one line of text to its capitals and baseline, like the heading roles. For labels over a value. */
+@utility text-trim {
+  text-box: trim-both cap alphabetic;
+}
+
+/* A text link with a thin underline that gets stronger on hover. */
+@utility link-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  transition: text-decoration-color 150ms ease;
+
+  @media (hover: hover) {
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+}

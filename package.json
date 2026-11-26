@@ -1,0 +1,18 @@
+{
+  "name": "servos-starters",
+  "private": true,
+  "description": "Website starters for SERVOS customers",
+  "workspaces": [
+    "starters/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "check": "node scripts/check-starters.ts && npm run check --workspaces --if-present",
+    "dev:minimal": "npm run dev -w starters/minimal",
+    "studio:minimal": "npm run studio -w starters/minimal"
+  },
+  "type": "module"
+}
