@@ -6,11 +6,11 @@ const parts = (text: string) => breakUnits(text).map(({ start, end }) => text.sl
 
 describe("breakUnits", () => {
   it("splits on spaces", () => {
-    expect(parts("Carpenters  Room")).toEqual(["Carpenters", "Room"])
+    expect(parts("Classroom  Suite")).toEqual(["Classroom", "Suite"])
   })
 
   it("keeps a hyphen with the part before it, where a line may break", () => {
-    expect(parts("Stand-up på Verkstedfabrikken:")).toEqual(["Stand-", "up", "på", "Verkstedfabrikken:"])
+    expect(parts("Stand-up i Skolegymsalen:")).toEqual(["Stand-", "up", "i", "Skolegymsalen:"])
   })
 
   it("leaves out a dash that stands alone", () => {

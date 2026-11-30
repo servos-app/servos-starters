@@ -1,5 +1,5 @@
 /**
- * Demo content for a new dataset: SERVOS Hotel, a small hotel in a former factory by the sea.
+ * Demo content for a new dataset: SERVOS Hotel, a small hotel in a former village school in the mountains.
  * Settings, a front page, navigation and eleven pages, in every language, laid out like a
  * design-hotel site. Safe to run again: it replaces the same documents.
  *
@@ -190,7 +190,7 @@ const common = {
     "Book directly with us for the best price and an early check-in when the room is ready.",
     "Bestill direkte hos oss for beste pris og tidlig innsjekk når rommet er klart.",
   ),
-  address: t("SERVOS Hotel\nKaiveien 1\n8300 Nordvik, Norway", "SERVOS Hotel\nKaiveien 1\n8300 Nordvik"),
+  address: t("SERVOS Hotel\nSkoleveien 1\n0000 Bergedal, Norway", "SERVOS Hotel\nSkoleveien 1\n0000 Bergedal"),
 }
 
 // ---------------------------------------------------------------- pages
@@ -212,28 +212,28 @@ const pages: PageSpec[] = [
         eyebrow: t("Hotel", "Hotellet")[l],
         heading: t("History, craft and calm", "Historie, håndverk og ro")[l],
         text: t(
-          "The house was built in 1938 as a woodwork factory. The walls, the floors and the big windows to the sea are still here.\n\nToday it holds forty rooms, a restaurant, a bar and a sauna by the water. We kept what worked and changed what had to change.",
-          "Huset ble bygget i 1938 som trevarefabrikk. Veggene, gulvene og de store vinduene mot havet står fortsatt.\n\nI dag rommer det førti rom, en restaurant, en bar og en badstue ved vannet. Vi beholdt det som virket, og endret det som måtte endres.",
+          "The house was built in 1909 as the village school. The walls, the floors and the tall classroom windows are still here.\n\nToday it holds twenty-two rooms, a restaurant, a bar and a sauna in the forest. We kept what worked and changed what had to change.",
+          "Huset ble bygget i 1909 som skolen i bygda. Veggene, gulvene og de høye vinduene i klasserommene står fortsatt.\n\nI dag rommer det tjueto rom, en restaurant, en bar og en badstue i skogen. Vi beholdt det som virket, og endret det som måtte endres.",
         )[l],
         image: 55,
       }),
       features(
         [
           t("Architecture", "Arkitektur")[l],
-          t("A factory hall from 1938, opened up to the light.", "En fabrikkhall fra 1938, åpnet mot lyset.")[l],
+          t("A village school from 1909, opened up to the light.", "En bygdeskole fra 1909, åpnet mot lyset.")[l],
         ],
         [
           t("Rooms", "Rom")[l],
-          t("Forty rooms, from small doubles to suites.", "Førti rom, fra små dobbeltrom til suiter.")[l],
+          t("Twenty-two rooms, from small doubles to suites.", "Tjueto rom, fra små dobbeltrom til suiter.")[l],
         ],
-        [t("Interior", "Interiør")[l], t("Wood, linen and old machine parts.", "Tre, lin og gamle maskindeler.")[l]],
-        [t("Opened", "Åpnet")[l], t("As a hotel in 2019.", "Som hotell i 2019.")[l]],
+        [t("Interior", "Interiør")[l], t("Wood, linen and old school desks.", "Tre, lin og gamle skolepulter.")[l]],
+        [t("Opened", "Åpnet")[l], t("As a hotel in 2021.", "Som hotell i 2021.")[l]],
       ),
       text(
         t("“We keep what the house already knew.”", "«Vi tar vare på det huset allerede kunne.»")[l],
         t(
-          "We buy from the farms and boats nearby, fix before we replace, and heat the house with energy from the sea. Small choices, made every day.",
-          "Vi handler fra gårdene og båtene i nærheten, reparerer før vi bytter ut, og varmer huset med energi fra havet. Små valg, tatt hver dag.",
+          "We buy from the farms in the valley, fix before we replace, and heat the house with wood from the forest behind the school. Small choices, made every day.",
+          "Vi handler fra gårdene i dalen, reparerer før vi bytter ut, og varmer huset med ved fra skogen bak skolen. Små valg, tatt hver dag.",
         )[l],
       ),
       mediaText(
@@ -242,8 +242,8 @@ const pages: PageSpec[] = [
         "start",
         [
           t(
-            "The long hall on the first floor was the factory's machine room. Now it is a lounge with the same windows and the same light.",
-            "Den lange salen i første etasje var fabrikkens maskinrom. Nå er det en salong med de samme vinduene og det samme lyset.",
+            "The hall on the first floor was the school's gym. Now it is a lounge with the same windows and the same light.",
+            "Salen i første etasje var skolens gymsal. Nå er det en salong med de samme vinduene og det samme lyset.",
           )[l],
         ],
         [pageLink(common.readMore[l], "architecture", l)],
@@ -254,16 +254,16 @@ const pages: PageSpec[] = [
         "end",
         [
           t(
-            "Twenty-five people keep the house running: cooks, hosts, cleaners and a carpenter. Most of them grew up on the island.",
-            "Tjuefem personer holder huset i gang: kokker, verter, renholdere og en snekker. De fleste vokste opp på øya.",
+            "About fifteen people keep the house running: cooks, hosts, cleaners and a carpenter. Most of them went to this school.",
+            "Rundt femten personer holder huset i gang: kokker, verter, renholdere og en snekker. De fleste gikk på denne skolen.",
           )[l],
         ],
         [pageLink(t("Our philosophy", "Filosofien vår")[l], "philosophy", l)],
       ),
       banner(
-        t("A house that was made to work", "Et hus som ble bygget for å arbeide")[l],
+        t("A house that was made for learning", "Et hus som ble bygget for læring")[l],
         8,
-        t("Read how a closed factory became a hotel.", "Les hvordan en nedlagt fabrikk ble et hotell.")[l],
+        t("Read how a closed school became a hotel.", "Les hvordan en nedlagt skole ble et hotell.")[l],
         [pageLink(common.readMore[l], "philosophy", l)],
       ),
       staySearch(common.bookNow[l], common.bookText[l]),
@@ -293,8 +293,8 @@ const pages: PageSpec[] = [
       text(
         t("The season decides", "Sesongen bestemmer")[l],
         t(
-          "The menu changes with the boats and the weather. In winter we ski from the door; in summer we swim from the rocks.",
-          "Menyen endrer seg med båtene og været. Om vinteren går vi på ski fra døra; om sommeren bader vi fra svabergene.",
+          "The menu changes with the farms and the weather. In winter we ski from the door; in summer we walk up into the mountains.",
+          "Menyen endrer seg med gårdene og været. Om vinteren går vi på ski fra døra; om sommeren går vi til fjells.",
         )[l],
       ),
       media(53),
@@ -306,7 +306,7 @@ const pages: PageSpec[] = [
         [t("Honest", "Ærlig")[l], t("Food from people we know.", "Mat fra folk vi kjenner.")[l]],
         [
           t("Outside", "Ute")[l],
-          t("The sea and the mountains start at the door.", "Havet og fjellene begynner ved døra.")[l],
+          t("The mountains and the forest start at the door.", "Fjellene og skogen begynner ved døra.")[l],
         ],
       ),
       staySearch(common.bookNow[l], common.bookText[l]),
@@ -321,29 +321,29 @@ const pages: PageSpec[] = [
         eyebrow: t("Hotel", "Hotellet")[l],
         heading: t("Architecture and design", "Arkitektur og design")[l],
         text: t(
-          "Concrete, pine and steel from the factory years, with new rooms built inside the old frame.",
-          "Betong, furu og stål fra fabrikkårene, med nye rom bygget inn i den gamle rammen.",
+          "Stone, pine and plaster from the school years, with new rooms built inside the old frame.",
+          "Stein, furu og puss fra skoleårene, med nye rom bygget inn i den gamle rammen.",
         )[l],
         image: 6,
       }),
-      mediaText(t("The tank bar", "Tankbaren")[l], 9, "end", [
+      mediaText(t("The gym bar", "Gymbaren")[l], 9, "end", [
         t(
-          "The bar is built around a steel tank that once held glue for the factory. We left the rust and added light.",
-          "Baren er bygget rundt en ståltank som en gang holdt lim til fabrikken. Vi lot rusten være og la til lys.",
+          "The bar is built where the wall bars were in the old gym hall. We kept the lines on the floor and added light.",
+          "Baren er bygget der ribbeveggene sto i den gamle gymsalen. Vi beholdt strekene i gulvet og la til lys.",
         )[l],
       ]),
-      mediaText(t("Rooms inside the hall", "Rom inne i hallen")[l], 27, "start", [
+      mediaText(t("Rooms in the classrooms", "Rom i klasserommene")[l], 27, "start", [
         t(
-          "The rooms sit like boxes inside the old hall, so the ceiling height and the windows stay open to everyone.",
-          "Rommene står som esker inne i den gamle hallen, slik at takhøyden og vinduene er åpne for alle.",
+          "Each old classroom holds two or three rooms, so every room keeps the high ceiling and a tall window.",
+          "Hvert gamle klasserom har to eller tre rom, slik at alle rommene beholder takhøyden og et høyt vindu.",
         )[l],
       ]),
       gallery(t("Details", "Detaljer")[l], [28, 18, 19, 48, 7, 56]),
       text(
         undefined,
         t(
-          "Architects: Studio Nord (2017–2019). Furniture: made on site from factory timber.",
-          "Arkitekter: Studio Nord (2017–2019). Møbler: laget på stedet av tømmer fra fabrikken.",
+          "Architects: Studio Nord (2019–2021). Furniture: made on site from old school desks and floorboards.",
+          "Arkitekter: Studio Nord (2019–2021). Møbler: laget på stedet av gamle skolepulter og gulvbord.",
         )[l],
       ),
     ],
@@ -355,7 +355,7 @@ const pages: PageSpec[] = [
     modules: (l) => [
       hero({
         eyebrow: t("Restaurant", "Restaurant")[l],
-        heading: t("Taste meets the sea", "Smak møter havet")[l],
+        heading: t("Taste of the valley", "Smaken av dalen")[l],
         text: t(
           "Breakfast 07–10\nLunch 12–15\nDinner 18–22\n\nOpen every day.\nTables for guests and visitors.",
           "Frokost 07–10\nLunsj 12–15\nMiddag 18–22\n\nÅpent hver dag.\nBord for gjester og besøkende.",
@@ -372,10 +372,10 @@ const pages: PageSpec[] = [
           "Brød fra vår egen ovn, egg fra gården oppe i dalen og kaffe ved langbordene mot vinduet.",
         )[l],
       ]),
-      mediaText(t("Dinner from the quay", "Middag fra kaia")[l], 16, "end", [
+      mediaText(t("Dinner from the valley", "Middag fra dalen")[l], 16, "end", [
         t(
-          "The fish comes in at four; the menu is written at five. Five courses or three, served at shared tables.",
-          "Fisken kommer inn klokka fire; menyen skrives klokka fem. Fem retter eller tre, servert ved felles bord.",
+          "Game, mushrooms and cheese come in from the farms at four; the menu is written at five. Five courses or three, served at shared tables.",
+          "Vilt, sopp og ost kommer inn fra gårdene klokka fire; menyen skrives klokka fem. Fem retter eller tre, servert ved felles bord.",
         )[l],
       ]),
       gallery(t("Discover our kitchen", "Bli kjent med kjøkkenet")[l], [5, 20, 30, 31, 17, 61]),
@@ -410,7 +410,7 @@ const pages: PageSpec[] = [
     modules: (l) => [
       hero({
         eyebrow: t("Bar & lounge", "Bar og salong")[l],
-        heading: t("At the end of the quay", "Ytterst på kaia")[l],
+        heading: t("In the old gym hall", "I den gamle gymsalen")[l],
         text: t(
           "Open from 16 every day.\nCocktails, natural wine and local beer.\n\nLive music on Fridays.",
           "Åpent fra 16 hver dag.\nCocktails, naturvin og lokalt øl.\n\nLivemusikk på fredager.",
@@ -419,8 +419,8 @@ const pages: PageSpec[] = [
       }),
       mediaText(t("The bar & lounge", "Baren og salongen")[l], 24, "start", [
         t(
-          "Low lights, red walls and the sea outside. The bartenders mix with berries and herbs from the island.",
-          "Lavt lys, røde vegger og havet utenfor. Bartenderne blander med bær og urter fra øya.",
+          "Low lights, red walls and the mountains outside. The bartenders mix with berries and herbs from the valley.",
+          "Lavt lys, røde vegger og fjellene utenfor. Bartenderne blander med bær og urter fra dalen.",
         )[l],
       ]),
       mediaText(
@@ -436,7 +436,7 @@ const pages: PageSpec[] = [
         [bookingLink(t("See events", "Se arrangementer")[l], "events")],
       ),
       banner(
-        t("Sundown sessions", "Solnedgang på kaia")[l],
+        t("Sundown sessions", "Solnedgangskvelder")[l],
         58,
         t(
           "A DJ at the big window, every Saturday from June to August.",
@@ -453,15 +453,15 @@ const pages: PageSpec[] = [
     modules: (l) => [
       hero({
         eyebrow: t("Wellness", "Velvære")[l],
-        heading: t("Sauna, sea and yoga", "Badstue, hav og yoga")[l],
+        heading: t("Sauna, forest and yoga", "Badstue, skog og yoga")[l],
         text: t(
-          "A wood-fired sauna on the rocks, a cold dip in the sea, and morning yoga in the old hall.",
-          "En vedfyrt badstue på svabergene, et kaldt bad i havet og morgenyoga i den gamle hallen.",
+          "A wood-fired sauna in the forest behind the school, a cold plunge tub, and morning yoga in the old gym hall.",
+          "En vedfyrt badstue i skogen bak skolen, en stamp med kaldt vann og morgenyoga i den gamle gymsalen.",
         )[l],
         image: 62,
       }),
       mediaText(
-        t("Sauna by the sea", "Badstue ved havet")[l],
+        t("Sauna in the forest", "Badstue i skogen")[l],
         51,
         "start",
         [
@@ -472,7 +472,7 @@ const pages: PageSpec[] = [
         ],
         [bookingLink(t("Book the sauna", "Bestill badstue")[l], "experiences")],
       ),
-      mediaText(t("Yoga in the hall", "Yoga i hallen")[l], 60, "end", [
+      mediaText(t("Yoga in the gym hall", "Yoga i gymsalen")[l], 60, "end", [
         t(
           "Classes every morning at eight. Mats and blankets are ready; you bring yourself.",
           "Timer hver morgen klokka åtte. Matter og tepper står klare; du tar med deg selv.",
@@ -516,8 +516,8 @@ const pages: PageSpec[] = [
         eyebrow: t("Surroundings", "Omgivelser")[l],
         heading: t("Explore the surroundings", "Utforsk omgivelsene")[l],
         text: t(
-          "Mountains behind the house, the sea in front. Here are the places we send our guests.",
-          "Fjell bak huset, havet foran. Her er stedene vi sender gjestene våre til.",
+          "Mountains on every side, the forest behind the house. Here are the places we send our guests.",
+          "Fjell på alle kanter, skogen bak huset. Her er stedene vi sender gjestene våre til.",
         )[l],
         image: 46,
       }),
@@ -527,22 +527,22 @@ const pages: PageSpec[] = [
           "Seks topper innen en time fra døra, fra enkle rygger til ordentlig klatring.",
         )[l],
       ]),
-      mediaText(t("Cold water", "Kaldt vann")[l], 37, "end", [
+      mediaText(t("The forest", "Skogen")[l], 37, "end", [
         t(
-          "Swim from the rocks all year. The water is 4 degrees in March and 14 in August.",
-          "Bad fra svabergene hele året. Vannet er 4 grader i mars og 14 i august.",
+          "The paths start behind the school. In August and September the forest is full of berries and mushrooms.",
+          "Stiene starter bak skolen. I august og september er skogen full av bær og sopp.",
         )[l],
       ]),
       mediaText(t("Ski touring", "Toppturer")[l], 11, "start", [
         t(
-          "From February to May, our guides take small groups up and ski down to the sea.",
-          "Fra februar til mai tar guidene våre med små grupper opp, og vi kjører ned til havet.",
+          "From February to May, our guides take small groups up and ski down to the village.",
+          "Fra februar til mai tar guidene våre med små grupper opp, og vi kjører ned til bygda.",
         )[l],
       ]),
       mediaText(t("The village", "Bygda")[l], 15, "end", [
         t(
-          "Two cafés, a fish shop and a gallery, all within ten minutes on foot.",
-          "To kafeer, en fiskebutikk og et galleri, alt innen ti minutter til fots.",
+          "Two cafés, a cheese dairy and a gallery, all within ten minutes on foot.",
+          "To kafeer, et ysteri og et galleri, alt innen ti minutter til fots.",
         )[l],
       ]),
       offerings(t("Things to do", "Ting å gjøre")[l], "experiences", "dark"),
@@ -557,18 +557,21 @@ const pages: PageSpec[] = [
         eyebrow: t("Meetings & celebrations", "Møter og selskap")[l],
         heading: t("Room for a hundred", "Plass til hundre")[l],
         text: t(
-          "Weddings, workshops and company retreats in the old factory hall.",
-          "Bryllup, workshops og firmasamlinger i den gamle fabrikkhallen.",
+          "Weddings, workshops and company retreats in the old gym hall.",
+          "Bryllup, workshops og firmasamlinger i den gamle gymsalen.",
         )[l],
         image: 43,
       }),
       features(
-        [t("Hall", "Hall")[l], t("Up to 120 seated, 200 standing.", "Opptil 120 sittende, 200 stående.")[l]],
+        [t("Gym hall", "Gymsalen")[l], t("Up to 100 seated, 150 standing.", "Opptil 100 sittende, 150 stående.")[l]],
         [
-          t("Workshop room", "Verkstedrom")[l],
-          t("Up to 30, with daylight and a long table.", "Opptil 30, med dagslys og langbord.")[l],
+          t("The classroom", "Klasserommet")[l],
+          t(
+            "Up to 30, with daylight, a long table and the old chalkboard.",
+            "Opptil 30, med dagslys, langbord og den gamle tavla.",
+          )[l],
         ],
-        [t("Rooms", "Rom")[l], t("Forty rooms for your guests.", "Førti rom til gjestene dine.")[l]],
+        [t("Rooms", "Rom")[l], t("Twenty-two rooms for your guests.", "Tjueto rom til gjestene dine.")[l]],
       ),
       mediaText(t("Concerts and parties", "Konserter og fester")[l], 42, "start", [
         t(
@@ -630,8 +633,8 @@ const pages: PageSpec[] = [
         [
           t("How do I get here?", "Hvordan kommer jeg hit?")[l],
           t(
-            "Fly to the nearest airport and take the bus, or drive: there is free parking at the quay.",
-            "Fly til nærmeste flyplass og ta bussen, eller kjør: det er gratis parkering på kaia.",
+            "Fly to the nearest airport and take the bus, or drive: there is free parking in the schoolyard.",
+            "Fly til nærmeste flyplass og ta bussen, eller kjør: det er gratis parkering i skolegården.",
           )[l],
         ],
         [
@@ -663,30 +666,33 @@ const pages: PageSpec[] = [
 const home = (l: Language) => [
   hero({
     tone: "dark",
-    heading: t("A house by the sea", "Et hus ved havet")[l],
-    text: `${common.address[l]}\n\n${t("40 rooms in a former factory.\nRestaurant, bar and sauna.", "40 rom i en tidligere fabrikk.\nRestaurant, bar og badstue.")[l]}`,
+    heading: t("A school in the mountains", "En skole i fjellet")[l],
+    text: `${common.address[l]}\n\n${t("22 rooms in a former village school.\nRestaurant, bar and sauna.", "22 rom i en tidligere bygdeskole.\nRestaurant, bar og badstue.")[l]}`,
     image: 1,
     links: [bookingLink(common.book[l], "stays")],
   }),
   mediaText(
-    t("Rooms that look out to sea", "Rom med utsikt mot havet")[l],
+    t("Rooms that look out to the mountains", "Rom med utsikt mot fjellet")[l],
     59,
     "end",
     [
       t(
-        "Forty quiet rooms inside an old woodwork factory. Wide windows, wooden floors and nothing you do not need.",
-        "Førti stille rom inne i en gammel trevarefabrikk. Store vinduer, tregulv og ingenting du ikke trenger.",
+        "Twenty-two quiet rooms inside an old village school. Tall windows, wooden floors and nothing you do not need.",
+        "Tjueto stille rom inne i en gammel bygdeskole. Høye vinduer, tregulv og ingenting du ikke trenger.",
       )[l],
     ],
     [pageLink(t("About the hotel", "Om hotellet")[l], "hotel", l)],
   ),
   features(
-    [t("Design hotel", "Designhotell")[l], t("In a factory from 1938.", "I en fabrikk fra 1938.")[l]],
-    [t("By the sea", "Ved havet")[l], t("Swim from the rocks all year.", "Bad fra svabergene hele året.")[l]],
+    [t("Design hotel", "Designhotell")[l], t("In a village school from 1909.", "I en bygdeskole fra 1909.")[l]],
+    [
+      t("In the mountains", "I fjellet")[l],
+      t("Hiking and ski touring from the door.", "Fotturer og toppturer fra døra.")[l],
+    ],
     [t("Sauna", "Badstue")[l], t("Wood-fired, open every day.", "Vedfyrt, åpen hver dag.")[l]],
     [
       t("Local kitchen", "Lokalt kjøkken")[l],
-      t("Fish from the quay, bread from our oven.", "Fisk fra kaia, brød fra egen ovn.")[l],
+      t("Game from the forest, bread from our oven.", "Vilt fra skogen, brød fra egen ovn.")[l],
     ],
   ),
   offerings(common.ourRooms[l], "stays"),
@@ -694,31 +700,31 @@ const home = (l: Language) => [
     t("Dinner at the long tables", "Middag ved langbordene")[l],
     30,
     t(
-      "Five courses from the sea and the valley, every night from 18.",
-      "Fem retter fra havet og dalen, hver kveld fra 18.",
+      "Five courses from the farms and the forest, every night from 18.",
+      "Fem retter fra gårdene og skogen, hver kveld fra 18.",
     )[l],
     [pageLink(t("Restaurant", "Restaurant")[l], "restaurant", l)],
   ),
   mediaText(
-    t("A bar around a steel tank", "En bar rundt en ståltank")[l],
+    t("A bar in the gym hall", "En bar i gymsalen")[l],
     2,
     "start",
     [
       t(
-        "Cocktails, natural wine and live music in the old glue tank.",
-        "Cocktails, naturvin og livemusikk i den gamle limtanken.",
+        "Cocktails, natural wine and live music where the wall bars used to be.",
+        "Cocktails, naturvin og livemusikk der ribbeveggene sto.",
       )[l],
     ],
     [pageLink(t("The bar", "Baren")[l], "bar", l)],
   ),
   mediaText(
-    t("Sauna, sea and yoga", "Badstue, hav og yoga")[l],
+    t("Sauna, forest and yoga", "Badstue, skog og yoga")[l],
     60,
     "end",
     [
       t(
-        "Start the day with yoga in the hall and end it in the sauna on the rocks.",
-        "Start dagen med yoga i hallen og avslutt den i badstua på svabergene.",
+        "Start the day with yoga in the gym hall and end it in the sauna in the forest.",
+        "Start dagen med yoga i gymsalen og avslutt den i badstua i skogen.",
       )[l],
     ],
     [pageLink(t("Wellness", "Velvære")[l], "wellness", l)],
@@ -727,8 +733,8 @@ const home = (l: Language) => [
   text(
     t("Our location", "Beliggenhet")[l],
     t(
-      "The hotel stands at the end of the quay in Nordvik, between the mountains and the open sea. The bus stops at the door.",
-      "Hotellet ligger ytterst på kaia i Nordvik, mellom fjellene og storhavet. Bussen stopper ved døra.",
+      "The hotel stands at the top of the village of Bergedal, with mountains on every side. The bus stops at the door.",
+      "Hotellet ligger øverst i bygda Bergedal, med fjell på alle kanter. Bussen stopper ved døra.",
     )[l],
   ),
   offerings(t("Explore the surroundings", "Utforsk omgivelsene")[l], "experiences", "dark"),
@@ -834,12 +840,12 @@ const roomContent = (l: Language) => ({
     t("Free Wi-Fi", "Gratis Wi-Fi"),
     t("22–28 square metres", "22–28 kvadratmeter"),
     t("Rain shower", "Regndusj"),
-    t("View of the sea or the mountains", "Utsikt mot havet eller fjellet"),
+    t("View of the mountains or the forest", "Utsikt mot fjellet eller skogen"),
   ].map((label) => ({ _type: "amenity", _key: key(), text: label[l] })),
   quote: {
     text: t(
-      "You wake up to the sea and forget to check your phone.",
-      "Du våkner til havet og glemmer å sjekke telefonen.",
+      "You wake up to the mountains and forget to check your phone.",
+      "Du våkner til fjellene og glemmer å sjekke telefonen.",
     )[l],
     source: t("Guest, winter 2025", "Gjest, vinteren 2025")[l],
   },
