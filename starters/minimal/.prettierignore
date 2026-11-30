@@ -5,6 +5,3 @@ src/sanity/types.ts
 .tanstack
 dist
 package-lock.json
-
-# The SERVOS kit core. It stays as the kit ships it, so kit updates apply cleanly.
-src/lib/servos

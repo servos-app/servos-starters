@@ -1,6 +1,3 @@
-import { QuickAddPane, QuickAddSection } from "@/components/servos/quick-add-pane"
-import { QuantityStepper } from "@/components/servos/stepper"
-import { LOW_CAPACITY } from "@/components/servos/suggestion-row"
 import {
   formatAmount,
   formatMoment,
@@ -8,7 +5,12 @@ import {
   useTicketSelection,
   type CartVisit,
   type ServosEvent,
-} from "@/lib/servos"
+} from "@servos/react"
+
+import { useBooking } from "@/components/servos/booking-provider"
+import { QuickAddPane, QuickAddSection } from "@/components/servos/quick-add-pane"
+import { QuantityStepper } from "@/components/servos/stepper"
+import { LOW_CAPACITY } from "@/components/servos/suggestion-row"
 import { cn } from "@/lib/utils"
 
 export function EventQuickAdd({
@@ -24,14 +26,12 @@ export function EventQuickAdd({
   onAdded: () => void
   onNavigate: () => void
 }) {
-  const { strings: allStrings, locale, timeZone, routes } = useServos()
+  const { locale, timeZone } = useServos()
+  const { strings: allStrings, routes } = useBooking()
   const strings = allStrings.cart
   const { tickets, totalTickets, total, setQuantity, addToCart, isAdding, error } = useTicketSelection(
     event.ticket_variants,
-    {
-      openCartOnAdd: false,
-      initialQuantity: visit.guests,
-    },
+    { initialQuantity: visit.guests },
   )
 
   const handleAdd = async () => {
@@ -51,7 +51,7 @@ export function EventQuickAdd({
         minute: "2-digit",
       })}
       description={event.short_description}
-      error={error}
+      error={error?.message}
       actionLabel={
         isAdding
           ? strings.adding

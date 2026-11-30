@@ -1,7 +1,9 @@
+import { useService } from "@servos/react"
+
+import { useBooking } from "@/components/servos/booking-provider"
 import { ServiceBooking } from "@/components/servos/service-booking"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Skeleton } from "@/components/ui/skeleton"
-import { useService, useServos } from "@/lib/servos"
 import { cn } from "@/lib/utils"
 
 export function ExperienceBooking({
@@ -17,7 +19,7 @@ export function ExperienceBooking({
   onAdded?: () => void
   className?: string
 }) {
-  const strings = useServos().strings.experiences
+  const strings = useBooking().strings.experiences
   const { service, error } = useService(serviceId)
 
   if (error) {

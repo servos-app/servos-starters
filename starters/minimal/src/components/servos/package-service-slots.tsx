@@ -1,6 +1,3 @@
-import { useState } from "react"
-
-import { LOW_CAPACITY } from "@/components/servos/suggestion-row"
 import {
   formatDay,
   formatMoment,
@@ -8,7 +5,11 @@ import {
   useServos,
   type PackageComponent,
   type PackageOption,
-} from "@/lib/servos"
+} from "@servos/react"
+import { useState } from "react"
+
+import { useBooking } from "@/components/servos/booking-provider"
+import { LOW_CAPACITY } from "@/components/servos/suggestion-row"
 import { cn } from "@/lib/utils"
 
 /* An outline pill, like the outline button. Selected fills with ink. */
@@ -43,7 +44,8 @@ export function PackageServiceSlots({
   value?: string
   onChange: (startsAt: string | undefined) => void
 }) {
-  const { strings: allStrings, locale, timeZone } = useServos()
+  const { locale, timeZone } = useServos()
+  const { strings: allStrings } = useBooking()
   const strings = allStrings.packages
   const availability = useServiceAvailability({
     serviceId: option.service_id ?? undefined,

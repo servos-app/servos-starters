@@ -1,5 +1,3 @@
-import type { Locale as ServosLocale } from "../lib/servos/strings"
-
 /**
  * The languages the site is published in. The first one is the default.
  * Routes, Studio, the SERVOS kit, the sitemap and hreflang all read this list.
@@ -9,8 +7,9 @@ import type { Locale as ServosLocale } from "../lib/servos/strings"
  * 2. Add `src/i18n/messages/<code>.ts` and list it in `src/i18n/messages/index.ts`.
  * 3. Create its Home and Navigation in Studio, or run `npm run seed`.
  *
- * `servos` is the language the SERVOS kit uses for its own text, dates and prices.
- * The kit has `en` and `nb` today. Use `en` for any other language until the kit has it.
+ * `intl` sets the dates and prices on the booking pages. `servos` is the language of the booking
+ * widgets' own text (`src/components/servos/strings`), which has `en` and `nb` today.
+ * Use `en` for any other language until you add it there.
  *
  * Keep this file free of `@/` imports: Studio and scripts load it too.
  */
@@ -21,7 +20,7 @@ export const languages = [
   code: string
   label: string
   intl: string
-  servos: ServosLocale
+  servos: "en" | "nb"
 }[]
 
 export type Locale = (typeof languages)[number]["code"]

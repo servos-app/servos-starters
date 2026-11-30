@@ -1,8 +1,8 @@
+import { staySearchFromQuery } from "@servos/react"
 import { useLocation } from "@tanstack/react-router"
 import type { ComponentType } from "react"
 
 import type { BookingSection } from "@/config/booking"
-import { staySearchFromQuery } from "@/lib/servos"
 
 import { EventDetail, EventsIndex } from "./events"
 import { ExperienceDetail, ExperiencesIndex } from "./experiences"

@@ -1,9 +1,10 @@
+import { useOrganization, useServos, venueAddress, type Accommodation } from "@servos/react"
 import { ArrowUpRight } from "lucide-react"
 
+import { useBooking } from "@/components/servos/booking-provider"
 import type { FaqItem } from "@/components/site/faq"
 import type { Tile } from "@/components/site/offering-tile"
 import { useMessages } from "@/i18n/use-locale"
-import { useOrganization, useServos, venueAddress, type Accommodation } from "@/lib/servos"
 import type { ImageData, ModuleData } from "@/modules/types"
 
 import type { DetailRow } from "./offering-detail"
@@ -52,7 +53,7 @@ export function faqFrom(content: OfferingContent | null | undefined, standard: (
 export function useGettingHere(): FaqItem | null {
   const { locale } = useServos()
   const messages = useMessages()
-  const strings = useServos().strings.offerings
+  const strings = useBooking().strings.offerings
   const { organization } = useOrganization()
   if (!organization) return null
 
@@ -84,7 +85,7 @@ export function useGettingHere(): FaqItem | null {
 
 /** Other rooms as tiles, for the grey band at the bottom of a page. */
 export function useStayTiles(accommodations: Accommodation[] | undefined, except?: string): Tile[] {
-  const { routes } = useServos()
+  const { routes } = useBooking()
   return (accommodations ?? [])
     .filter((accommodation) => accommodation.public_id !== except)
     .slice(0, 8)

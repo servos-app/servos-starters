@@ -1,19 +1,13 @@
+import { packageComponentGroups, usePackage, usePackageBooking, usePackages, type Package } from "@servos/react"
 import { useState } from "react"
 
+import { useBooking } from "@/components/servos/booking-provider"
 import { PackageBookingPanel } from "@/components/servos/package-booking"
 import { PackageComponentName } from "@/components/servos/package-component-name"
 import { PriceLine } from "@/components/servos/price-line"
 import { Button } from "@/components/ui/button"
 import { Price } from "@/components/ui/price"
 import { useMessages } from "@/i18n/use-locale"
-import {
-  packageComponentGroups,
-  usePackage,
-  usePackageBooking,
-  usePackages,
-  useServos,
-  type Package,
-} from "@/lib/servos"
 import { Modules } from "@/modules/render"
 
 import { OfferingDetail, type DetailRow } from "./offering-detail"
@@ -22,7 +16,7 @@ import { photosFrom } from "./photo"
 import { amenityRows, DetailError, DetailSkeleton, faqFrom, useGettingHere, type OfferingContent } from "./shared"
 
 export function PackagesIndex() {
-  const { strings, routes } = useServos()
+  const { strings, routes } = useBooking()
   const messages = useMessages()
   const { packages, isLoading, error } = usePackages()
 
@@ -55,7 +49,7 @@ export function PackagesIndex() {
 }
 
 export function PackageDetail({ id, content }: { id: string; content?: OfferingContent | null }) {
-  const strings = useServos().strings.packages
+  const strings = useBooking().strings.packages
   const { servosPackage, error } = usePackage(id)
 
   if (error) return <DetailError message={strings.couldNotLoad} />
@@ -64,7 +58,7 @@ export function PackageDetail({ id, content }: { id: string; content?: OfferingC
 }
 
 function LoadedPackage({ servosPackage, content }: { servosPackage: Package; content?: OfferingContent | null }) {
-  const { strings: all } = useServos()
+  const { strings: all } = useBooking()
   const strings = all.packages
   const messages = useMessages()
   const booking = usePackageBooking(servosPackage)

@@ -11,14 +11,7 @@
     "node": true,
     "es2024": true
   },
-  "ignorePatterns": [
-    "src/routeTree.gen.ts",
-    "src/sanity/types.ts",
-    "src/lib/servos/**",
-    "dist/**",
-    ".sanity/**",
-    ".tanstack/**"
-  ],
+  "ignorePatterns": ["src/routeTree.gen.ts", "src/sanity/types.ts", "dist/**", ".sanity/**", ".tanstack/**"],
   "rules": {
     "react/react-in-jsx-scope": "off",
     "eslint/no-underscore-dangle": "off",

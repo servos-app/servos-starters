@@ -1,7 +1,7 @@
 {
   "name": "minimal",
   "title": "Minimal",
-  "description": "A hotel or venue site. Editors build pages from modules in Sanity. The booking pages live in the starter. The SERVOS kit supplies the data, the booking widgets and the cart. Two languages: nb and en.",
+  "description": "A hotel or venue site. Editors build pages from modules in Sanity. The booking pages live in the starter. @servos/react supplies the data, the booking state and the cart. Two languages: nb and en.",
   "languages": ["nb", "en"],
   "env": ["PUBLIC_SANITY_PROJECT_ID", "PUBLIC_SANITY_DATASET", "PUBLIC_SERVOS_API_KEY", "PUBLIC_SITE_URL"]
 }

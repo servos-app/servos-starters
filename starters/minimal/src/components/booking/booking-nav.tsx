@@ -1,10 +1,13 @@
+import { useAccommodations, useEvents, usePackages, usePasses, useServices } from "@servos/react"
+
+import { useBooking } from "@/components/servos/booking-provider"
+import { Link } from "@/components/servos/link"
 import type { BookingSection } from "@/config/booking"
-import { Link, useAccommodations, useEvents, usePackages, usePasses, useServices, useServos } from "@/lib/servos"
 import { cn } from "@/lib/utils"
 
 /** The row of booking sections above a booking page's title. Sections with nothing to book are hidden. */
 export function BookingNav({ current, className }: { current: BookingSection | "home"; className?: string }) {
-  const { routes, strings } = useServos()
+  const { routes, strings } = useBooking()
   const shown = {
     stays: Boolean(useAccommodations().accommodations?.length),
     packages: Boolean(usePackages().packages?.length),

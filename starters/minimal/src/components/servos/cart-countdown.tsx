@@ -1,8 +1,26 @@
+import { useCountdown } from "@servos/react"
 import { Clock } from "lucide-react"
 
-import { useCountdown, useServos } from "@/lib/servos"
+import { useBooking } from "@/components/servos/booking-provider"
+import type { CartStrings } from "@/components/servos/strings/cart"
 import { cn } from "@/lib/utils"
 
+const MINUTE = 60 * 1000
+const URGENT_BELOW = 3 * MINUTE
+const SOON_BELOW = 5 * MINUTE
+
+function remainingLabel(
+  { days, hours, minutes, seconds }: { days: number; hours: number; minutes: number; seconds: number },
+  strings: CartStrings,
+) {
+  if (days >= 1) return hours === 0 ? strings.days(days) : `${strings.days(days)}, ${strings.hours(hours)}`
+  if (hours >= 1) {
+    return minutes === 0 ? strings.hours(hours) : `${strings.hours(hours)}, ${strings.minutesShort(minutes)}`
+  }
+  return `${minutes}:${seconds.toString().padStart(2, "0")}`
+}
+
+/** How long the cart holds its items, as a label and a shrinking line. */
 export function CartCountdown({
   expiresAt,
   onExpired,
@@ -12,11 +30,11 @@ export function CartCountdown({
   onExpired?: () => void
   totalDuration?: number
 }) {
-  const strings = useServos().strings.cart
-  const { isExpired, fraction, label, urgency } = useCountdown(expiresAt, {
-    onExpired,
-    totalDuration,
-  })
+  const strings = useBooking().strings.cart
+  const countdown = useCountdown(expiresAt, { onExpired, totalDuration })
+  const { isExpired, fraction, remaining } = countdown
+  const label = remainingLabel(countdown, strings)
+  const urgency = remaining < URGENT_BELOW ? "urgent" : remaining < SOON_BELOW ? "soon" : "calm"
 
   if (isExpired) return null
 

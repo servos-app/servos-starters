@@ -1,14 +1,8 @@
+import { formatDayRange, formatMoment, useServos, type CartItem, type CartPackage } from "@servos/react"
 import { ImageIcon } from "lucide-react"
 
-import {
-  formatDayRange,
-  formatMoment,
-  useServos,
-  type CartItem,
-  type CartPackage,
-  type CartStrings,
-  type Locale,
-} from "@/lib/servos"
+import { useBooking } from "@/components/servos/booking-provider"
+import { type CartStrings } from "@/components/servos/strings/cart"
 
 export function CartItemCard({
   item,
@@ -19,7 +13,8 @@ export function CartItemCard({
   onRemove: () => void
   isLoading: boolean
 }) {
-  const { strings, locale, timeZone } = useServos()
+  const { locale, timeZone } = useServos()
+  const { strings } = useBooking()
 
   return (
     <CartLine
@@ -69,7 +64,7 @@ function CartLine({
   onRemove: () => void
   isLoading: boolean
 }) {
-  const strings = useServos().strings.cart
+  const strings = useBooking().strings.cart
 
   return (
     <div className="flex gap-4 px-6 py-5">
@@ -107,7 +102,7 @@ function CartLine({
   )
 }
 
-function detailLines(item: CartItem, strings: CartStrings, locale: Locale, timeZone: string) {
+function detailLines(item: CartItem, strings: CartStrings, locale: string, timeZone: string) {
   const startsAt = item.starts_at && formatMoment(item.starts_at, locale, timeZone)
 
   if (item.kind === "stay") {

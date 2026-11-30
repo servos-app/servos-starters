@@ -1,6 +1,6 @@
 # SERVOS starters
 
-Website starters for SERVOS customers. Each starter is a full site: TanStack Start, Sanity Studio, Tailwind CSS and the SERVOS booking kit.
+Website starters for SERVOS customers. Each starter is a full site: TanStack Start, Sanity Studio, Tailwind CSS and `@servos/react`.
 
 | Starter                     | What it is                                                                       |
 | --------------------------- | -------------------------------------------------------------------------------- |

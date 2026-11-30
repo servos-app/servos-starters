@@ -1,5 +1,5 @@
+import { useBooking } from "@/components/servos/booking-provider"
 import { Price } from "@/components/ui/price"
-import { useServos } from "@/lib/servos"
 
 /** The design system's price with the kit's "From". */
 export function PriceLine({
@@ -11,7 +11,7 @@ export function PriceLine({
   from?: boolean
   unit?: string | null
 }) {
-  const strings = useServos().strings.offerings
+  const strings = useBooking().strings.offerings
   return (
     <Price
       prefix={from ? strings.from : undefined}

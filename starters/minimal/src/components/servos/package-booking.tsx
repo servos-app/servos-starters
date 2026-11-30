@@ -1,20 +1,3 @@
-import { useState, type ReactNode } from "react"
-import type { DateRange } from "react-day-picker"
-import { nb } from "react-day-picker/locale/nb"
-
-import { MobilePicker, PickerPage } from "@/components/servos/mobile-picker"
-import { PackageComponentName } from "@/components/servos/package-component-name"
-import { PackageServiceSlots, packageTimeId } from "@/components/servos/package-service-slots"
-import { PriceLine } from "@/components/servos/price-line"
-import { StepHeading } from "@/components/servos/step-heading"
-import { Stepper } from "@/components/servos/stepper"
-import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Button } from "@/components/ui/button"
-import { Calendar } from "@/components/ui/calendar"
-import { ChoiceCard } from "@/components/ui/choice-card"
-import { FieldButton, FieldGroup } from "@/components/ui/field-button"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Skeleton } from "@/components/ui/skeleton"
 import {
   appliedRange,
   calendarDate,
@@ -26,7 +9,6 @@ import {
   packageDayUnavailable,
   packageEarliestDate,
   toDateParam,
-  useIsMobile,
   usePackage,
   usePackageBooking,
   useServos,
@@ -38,8 +20,27 @@ import {
   type PackageNextStep,
   type PackageOption,
   type PackageQuote,
-  type PackageStrings,
-} from "@/lib/servos"
+} from "@servos/react"
+import { useState, type ReactNode } from "react"
+import type { DateRange } from "react-day-picker"
+import { nb } from "react-day-picker/locale/nb"
+
+import { useAddedHandler, useBooking } from "@/components/servos/booking-provider"
+import { MobilePicker, PickerPage } from "@/components/servos/mobile-picker"
+import { PackageComponentName } from "@/components/servos/package-component-name"
+import { PackageServiceSlots, packageTimeId } from "@/components/servos/package-service-slots"
+import { PriceLine } from "@/components/servos/price-line"
+import { StepHeading } from "@/components/servos/step-heading"
+import { Stepper } from "@/components/servos/stepper"
+import { type PackageStrings } from "@/components/servos/strings/packages"
+import { useIsMobile } from "@/components/servos/use-mobile"
+import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Button } from "@/components/ui/button"
+import { Calendar } from "@/components/ui/calendar"
+import { ChoiceCard } from "@/components/ui/choice-card"
+import { FieldButton, FieldGroup } from "@/components/ui/field-button"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 const CALENDAR_LOCALES = { en: undefined, nb }
@@ -94,7 +95,9 @@ function LoadedPackageBooking({
   onAdded?: () => void
   className?: string
 }) {
-  const booking = usePackageBooking(servosPackage, { openCartOnAdd, onAdded })
+  const handleAdded = useAddedHandler({ openCartOnAdd, onAdded })
+  const raw = usePackageBooking(servosPackage)
+  const booking = { ...raw, addToCart: () => raw.addToCart().then(handleAdded) }
   const [datesOpen, setDatesOpen] = useState(false)
 
   return (
@@ -156,7 +159,7 @@ export function PackageBookingPanel({
 }
 
 function StartingPrice({ booking, onChooseDates }: { booking: PackageBooking; onChooseDates: () => void }) {
-  const strings = useServos().strings.packages
+  const strings = useBooking().strings.packages
   const { servosPackage } = booking
   const range = servosPackage.price_range
 
@@ -183,7 +186,8 @@ function PackageDayField({
   open: boolean
   onOpenChange: (open: boolean) => void
 }) {
-  const { strings: allStrings, locale } = useServos()
+  const { locale } = useServos()
+  const { strings: allStrings, language } = useBooking()
   const strings = allStrings.packages
   const isMobile = useIsMobile()
   const today = useVenueToday().date
@@ -204,7 +208,7 @@ function PackageDayField({
     mode: "single" as const,
     weekStartsOn: 1 as const,
     showOutsideDays: false,
-    locale: CALENDAR_LOCALES[locale],
+    locale: CALENDAR_LOCALES[language],
     disabled: [{ before: today }, (date: Date) => closedDays.has(toDateParam(date))],
     defaultMonth: selected ?? today,
   }
@@ -256,7 +260,8 @@ function PackageDatesField({
   open: boolean
   onOpenChange: (open: boolean) => void
 }) {
-  const { strings: allStrings, locale } = useServos()
+  const { locale } = useServos()
+  const { strings: allStrings } = useBooking()
   const strings = allStrings.packages
   const isMobile = useIsMobile()
   const { checkInDate, checkOutDate } = booking
@@ -297,7 +302,7 @@ function PackageDatesField({
 }
 
 function DatesPage({ booking, onApply }: { booking: PackageBooking; onApply: (changes: DatesChange) => void }) {
-  const strings = useServos().strings.packages
+  const strings = useBooking().strings.packages
   const [draft, setDraft] = useState<DateRange | undefined>(() => bookedRange(booking))
   const changes = datesChange(draft)
 
@@ -340,7 +345,7 @@ function DatesCalendar({
   classNames?: Record<string, string>
   className?: string
 }) {
-  const { strings, locale } = useServos()
+  const { strings, language } = useBooking()
   const today = useVenueToday().date
   const earliest = packageEarliestDate(booking.servosPackage, today)
   const [localDraft, setLocalDraft] = useState<DateRange | undefined>(() => bookedRange(booking))
@@ -357,7 +362,7 @@ function DatesCalendar({
         min={1}
         weekStartsOn={1}
         showOutsideDays={false}
-        locale={CALENDAR_LOCALES[locale]}
+        locale={CALENDAR_LOCALES[language]}
         selected={draft}
         disabled={[{ before: earliest }, (date: Date) => packageDayUnavailable(checkIns, date, checkIn)]}
         onSelect={(range: DateRange | undefined, triggerDate: Date) => {
@@ -386,7 +391,7 @@ function DatesCalendar({
 }
 
 function PackageGuestsField({ booking }: { booking: PackageBooking }) {
-  const strings = useServos().strings.packages
+  const strings = useBooking().strings.packages
   const isMobile = useIsMobile()
   const [open, setOpen] = useState(false)
   const [guests, setGuests] = useState(booking.guests ?? booking.minGuests)
@@ -439,7 +444,7 @@ function PackageGuestsField({ booking }: { booking: PackageBooking }) {
 }
 
 function PackageChoices({ booking, onChooseDate }: { booking: PackageBooking; onChooseDate: () => void }) {
-  const strings = useServos().strings.packages
+  const strings = useBooking().strings.packages
   const { room, quotes, servosPackage } = booking
   const firstQuote = quotes[0]
   const slotStart = booking.slotStartDate
@@ -600,7 +605,7 @@ function PackageChoices({ booking, onChooseDate }: { booking: PackageBooking; on
 
       {booking.error && (
         <Alert variant="destructive" className="text-small">
-          <AlertDescription>{booking.error}</AlertDescription>
+          <AlertDescription>{booking.error.message}</AlertDescription>
         </Alert>
       )}
 
@@ -653,7 +658,7 @@ function nextStepLabel(step: PackageNextStep | undefined, strings: PackageString
 }
 
 function PackageFooter({ booking, onChooseDate }: { booking: PackageBooking; onChooseDate: () => void }) {
-  const strings = useServos().strings.packages
+  const strings = useBooking().strings.packages
   const { chosen, total, guests, nextStep, untimedComponent, isAdding } = booking
   const act = () => {
     if (nextStep === "choose-date") return onChooseDate()
@@ -691,7 +696,7 @@ function PackageFooter({ booking, onChooseDate }: { booking: PackageBooking; onC
 }
 
 function RoomQuote({ quote }: { quote: PackageQuote }) {
-  const strings = useServos().strings.packages
+  const strings = useBooking().strings.packages
   const room = quote.option
 
   return (
@@ -726,7 +731,7 @@ function Step({ number, title, hint }: { number: number; title: string; hint: st
 }
 
 function CouldNotLoad({ className }: { className?: string }) {
-  const strings = useServos().strings.packages
+  const strings = useBooking().strings.packages
 
   return (
     <Alert variant="destructive" className={className}>

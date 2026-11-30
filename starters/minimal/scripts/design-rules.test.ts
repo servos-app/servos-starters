@@ -29,9 +29,8 @@ describe("class rules", () => {
     expect(rulesIn(code)).toEqual([])
   })
 
-  it("leaves Studio files and the SERVOS kit core alone", () => {
+  it("leaves Studio files alone", () => {
     expect(rulesIn('const style = "text-sm font-bold"', "sanity/structure.ts")).toEqual([])
-    expect(rulesIn('const style = "text-sm font-bold"', "lib/servos/widget.tsx")).toEqual([])
   })
 
   it("skips a line with a check-design-ignore comment, and the line under it", () => {

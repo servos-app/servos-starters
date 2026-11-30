@@ -1,9 +1,12 @@
+import { usePass, usePasses, usePassPurchase, useServices } from "@servos/react"
+
+import { useAddedHandler, useBooking } from "@/components/servos/booking-provider"
+import { Link } from "@/components/servos/link"
 import { PassPurchasePanel } from "@/components/servos/pass-purchase"
 import { PriceLine } from "@/components/servos/price-line"
 import { Button } from "@/components/ui/button"
 import { Price } from "@/components/ui/price"
 import { useMessages } from "@/i18n/use-locale"
-import { Link, usePass, usePasses, usePassPurchase, useServices, useServos } from "@/lib/servos"
 import { Modules } from "@/modules/render"
 
 import { OfferingDetail } from "./offering-detail"
@@ -14,7 +17,7 @@ import { amenityRows, DetailError, DetailSkeleton, faqFrom, useGettingHere, type
 const VALIDITY_PREFIX = /^Valid for /
 
 export function PassesIndex() {
-  const { strings, routes } = useServos()
+  const { strings, routes } = useBooking()
   const messages = useMessages()
   const { passes, isLoading, error } = usePasses()
 
@@ -44,11 +47,13 @@ export function PassesIndex() {
 }
 
 export function PassDetail({ id, content }: { id: string; content?: OfferingContent | null }) {
-  const { strings, routes } = useServos()
+  const { strings, routes } = useBooking()
   const messages = useMessages()
   const { pass, error } = usePass(id)
   const { services = [] } = useServices()
-  const purchase = usePassPurchase(pass)
+  const handleAdded = useAddedHandler({})
+  const raw = usePassPurchase(pass)
+  const purchase = { ...raw, addToCart: () => raw.addToCart().then(handleAdded) }
   const gettingHere = useGettingHere()
 
   if (error) return <DetailError message={strings.passes.couldNotLoad} />

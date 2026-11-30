@@ -1,13 +1,17 @@
+import { useAccommodations, type StaySearchParams } from "@servos/react"
 import { ChevronDown } from "lucide-react"
 import { useState } from "react"
 
+import { useBooking } from "@/components/servos/booking-provider"
 import { StayBookingPanel } from "@/components/servos/stay-booking"
+import { stayUnavailableText } from "@/components/servos/stay-labels"
 import { StayOffer } from "@/components/servos/stay-offer"
 import { StaySearchBar } from "@/components/servos/stay-search-bar"
+import { useStayBooking } from "@/components/servos/use-stay-booking"
+import { useStayList } from "@/components/servos/use-stay-list"
 import { Button } from "@/components/ui/button"
 import { Price } from "@/components/ui/price"
 import { useMessages } from "@/i18n/use-locale"
-import { useAccommodations, useServos, useStayBooking, useStayList, type StaySearchParams } from "@/lib/servos"
 import { cn } from "@/lib/utils"
 import { Modules } from "@/modules/render"
 
@@ -27,7 +31,7 @@ import {
 
 /** All rooms with the date and guest search. With dates, each row shows its price and an add button. */
 export function StaysIndex({ initialSearch }: { initialSearch?: Partial<StaySearchParams> }) {
-  const { strings, routes } = useServos()
+  const { strings, routes } = useBooking()
   const list = useStayList({ initialSearch })
   const [datesOpen, setDatesOpen] = useState(false)
   const [showsUnavailable, setShowsUnavailable] = useState(false)
@@ -102,7 +106,7 @@ export function StayDetail({
   initialSearch?: Partial<StaySearchParams>
   content?: OfferingContent | null
 }) {
-  const { strings, routes } = useServos()
+  const { strings, routes } = useBooking()
   const messages = useMessages()
   const booking = useStayBooking({ accommodationId: id, initialSearch, openCartOnAdd: true })
   const others = useStayTiles(useAccommodations().accommodations, id)
@@ -162,7 +166,9 @@ export function StayDetail({
               unit={strings.stays.nights(offerState.offer.nights ?? 0)}
             />
           ) : offerState.status === "unavailable" ? (
-            <p className="min-w-0 text-small text-muted-foreground">{offerState.reason}</p>
+            <p className="min-w-0 text-small text-muted-foreground">
+              {stayUnavailableText(offerState.reason, accommodation, strings.stays)}
+            </p>
           ) : (
             <Price
               layout="stacked"

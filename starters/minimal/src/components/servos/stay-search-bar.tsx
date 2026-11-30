@@ -1,34 +1,34 @@
+import {
+  ADULT_AGE,
+  appliedRange,
+  completeRange,
+  formatDayRange,
+  INFANT_MAX_AGE,
+  useServos,
+  useStayDates,
+  useStayGuests,
+  useVenueToday,
+  type StaySearchParams,
+} from "@servos/react"
 import { Search } from "lucide-react"
 import { useReducedMotion } from "motion/react"
 import { useEffect, useRef, useState } from "react"
 import type { DateRange } from "react-day-picker"
 import { nb } from "react-day-picker/locale/nb"
 
+import { useBooking } from "@/components/servos/booking-provider"
 import { MobilePicker, PICKER_DRAWER, PickerCloseButton, PickerPage } from "@/components/servos/mobile-picker"
 import { PushPane } from "@/components/servos/push-pane"
 import { pressable } from "@/components/servos/shared"
+import { guestsLabel, stayCalendarProps, stayDatesHint, stayDatesLabel } from "@/components/servos/stay-labels"
 import { Stepper } from "@/components/servos/stepper"
+import { useMediaQuery } from "@/components/servos/use-media-query"
+import { useIsMobile } from "@/components/servos/use-mobile"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer"
 import { FieldButton, FieldGroup } from "@/components/ui/field-button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import {
-  ADULT_AGE,
-  appliedRange,
-  completeRange,
-  formatDayRange,
-  guestsLabel,
-  INFANT_MAX_AGE,
-  stayDatesLabel,
-  useIsMobile,
-  useMediaQuery,
-  useServos,
-  useStayDates,
-  useStayGuests,
-  useVenueToday,
-  type StaySearchParams,
-} from "@/lib/servos"
 import { cn } from "@/lib/utils"
 
 const CALENDAR_LOCALES = { en: undefined, nb }
@@ -61,7 +61,8 @@ export function StaySearchBar({
   onDatesOpenChange: (open: boolean) => void
   onSearch: ApplySearch
 }) {
-  const { strings, locale } = useServos()
+  const { locale } = useServos()
+  const { strings } = useBooking()
   const [drawerOpen, setDrawerOpen] = useState(false)
   const isCompact = useMediaQuery(COMPACT_QUERY)
   const opensInDrawer = !stacked && isCompact
@@ -237,7 +238,8 @@ function StaySearchOverview({
   onSubmit: () => void
   onOpenPage: (page: SearchPage) => void
 }) {
-  const { strings, locale } = useServos()
+  const { locale } = useServos()
+  const { strings } = useBooking()
 
   return (
     <>
@@ -290,7 +292,7 @@ function StaySearchPage({
   onSearch: ApplySearch
   onClose: () => void
 }) {
-  const strings = useServos().strings.search
+  const strings = useBooking().strings.search
 
   if (page === "dates") {
     return (
@@ -390,7 +392,8 @@ function StayDatesField({
   onOpenChange: (open: boolean) => void
   onSearch: ApplySearch
 }) {
-  const { strings, locale } = useServos()
+  const { locale } = useServos()
+  const { strings, language } = useBooking()
   const isMobile = useIsMobile()
   const today = useVenueToday().date
   const [month, setMonth] = useState(() => appliedRange(value)?.from ?? today)
@@ -440,8 +443,8 @@ function StayDatesField({
       </PopoverTrigger>
       <PopoverContent align="start" className="w-auto p-0">
         <Calendar
-          {...dates.calendar}
-          locale={CALENDAR_LOCALES[locale]}
+          {...stayCalendarProps(dates)}
+          locale={CALENDAR_LOCALES[language]}
           modifiersClassNames={SOLD_OUT_CLASS_NAMES}
           onSelect={(range: DateRange | undefined, triggerDate: Date) => {
             const changes = completeRange(dates.select(range, triggerDate))
@@ -455,7 +458,7 @@ function StayDatesField({
           onMonthChange={setMonth}
           className="p-5 [--cell-size:2.5rem]"
         />
-        <p className="border-t px-5 py-3 text-micro text-muted-foreground">{dates.hint}</p>
+        <p className="border-t px-5 py-3 text-micro text-muted-foreground">{stayDatesHint(dates, strings.search)}</p>
       </PopoverContent>
     </Popover>
   )
@@ -476,7 +479,7 @@ function StayDatesPage({
   onBack?: () => void
   onApply: (changes: Partial<StaySearchParams>) => void
 }) {
-  const { strings: allStrings, locale } = useServos()
+  const { strings: allStrings, language } = useBooking()
   const strings = allStrings.search
   const [firstMonth] = useState(useVenueToday().date)
   const [loadsAhead, setLoadsAhead] = useState(1)
@@ -503,7 +506,7 @@ function StayDatesPage({
     <PickerPage
       bodyRef={bodyRef}
       title={strings.selectDates}
-      description={dates.hint}
+      description={stayDatesHint(dates, strings)}
       backLabel={backLabel}
       onBack={onBack}
       onScroll={() => setLoadsAhead(2)}
@@ -511,8 +514,8 @@ function StayDatesPage({
       onAction={() => changes && onApply(changes)}
     >
       <Calendar
-        {...dates.calendar}
-        locale={CALENDAR_LOCALES[locale]}
+        {...stayCalendarProps(dates)}
+        locale={CALENDAR_LOCALES[language]}
         modifiersClassNames={SOLD_OUT_CLASS_NAMES}
         onSelect={dates.select}
         hideNavigation
@@ -534,7 +537,7 @@ function StayGuestsField({
   maxGuests: number
   onSearch: ApplySearch
 }) {
-  const strings = useServos().strings.search
+  const strings = useBooking().strings.search
   const isMobile = useIsMobile()
   const [open, setOpen] = useState(false)
   const guests = useStayGuests(value, maxGuests)
@@ -593,7 +596,7 @@ function StayGuestsPage({
   onBack?: () => void
   onApply: (changes: Partial<StaySearchParams> | null) => void
 }) {
-  const strings = useServos().strings.search
+  const strings = useBooking().strings.search
   const guests = useStayGuests(value, maxGuests)
 
   return (
@@ -612,7 +615,7 @@ function StayGuestsPage({
 }
 
 function GuestSteppers({ guests }: { guests: ReturnType<typeof useStayGuests> }) {
-  const strings = useServos().strings.search
+  const strings = useBooking().strings.search
 
   return (
     <>

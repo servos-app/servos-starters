@@ -1,7 +1,8 @@
+import { type Media } from "@servos/react"
 import { ChevronRight } from "lucide-react"
 import type { ReactNode } from "react"
 
-import { Link, type Media } from "@/lib/servos"
+import { Link } from "@/components/servos/link"
 
 export const LOW_CAPACITY = 3
 

@@ -1,9 +1,11 @@
 "use client"
 
+import { usePass, usePassPurchase, type Pass } from "@servos/react"
+
+import { useAddedHandler, useBooking } from "@/components/servos/booking-provider"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import { usePass, usePassPurchase, useServos, type Pass } from "@/lib/servos"
 import { cn } from "@/lib/utils"
 
 type PassPurchaseState = ReturnType<typeof usePassPurchase>
@@ -19,9 +21,11 @@ export function PassPurchase({
   onAdded?: () => void
   className?: string
 }) {
-  const strings = useServos().strings.passes
+  const strings = useBooking().strings.passes
   const { pass, error } = usePass(passId)
-  const purchase = usePassPurchase(pass, { openCartOnAdd, onAdded })
+  const handleAdded = useAddedHandler({ openCartOnAdd, onAdded })
+  const raw = usePassPurchase(pass)
+  const purchase = { ...raw, addToCart: () => raw.addToCart().then(handleAdded) }
 
   if (error) {
     return (
@@ -53,13 +57,13 @@ export function PassPurchasePanel({
   purchase: PassPurchaseState
   className?: string
 }) {
-  const strings = useServos().strings.passes
+  const strings = useBooking().strings.passes
 
   return (
     <div className={cn("flex flex-col gap-5", className)}>
       {purchase.error && (
         <Alert variant="destructive">
-          <AlertDescription>{purchase.error}</AlertDescription>
+          <AlertDescription>{purchase.error.message}</AlertDescription>
         </Alert>
       )}
       <div className="flex flex-col gap-2">

@@ -1,3 +1,4 @@
+import { ServosError } from "@servos/react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 
 import { bookingPages } from "@/components/booking/pages"
@@ -5,7 +6,6 @@ import { isBookingSection } from "@/config/booking"
 import { everyLocale } from "@/i18n/alternates"
 import { getOffering } from "@/lib/catalog"
 import { layoutFrom, seoHead, titleWith } from "@/lib/seo"
-import { ServosError } from "@/lib/servos"
 import { servos } from "@/lib/servos-client"
 import { client } from "@/sanity/lib/client"
 import { OFFERING_QUERY } from "@/sanity/queries"

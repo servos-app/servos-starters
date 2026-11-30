@@ -1,11 +1,3 @@
-import { Loader2 } from "lucide-react"
-import { motion, useReducedMotion } from "motion/react"
-import { useId, useState } from "react"
-
-import { QuickAddPane, QuickAddSection } from "@/components/servos/quick-add-pane"
-import { QuantityStepper } from "@/components/servos/stepper"
-import { LOW_CAPACITY } from "@/components/servos/suggestion-row"
-import { buttonVariants } from "@/components/ui/button"
 import {
   formatAmount,
   formatDay,
@@ -14,7 +6,16 @@ import {
   useServos,
   type CartVisit,
   type Service,
-} from "@/lib/servos"
+} from "@servos/react"
+import { Loader2 } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
+import { useId, useState } from "react"
+
+import { useBooking } from "@/components/servos/booking-provider"
+import { QuickAddPane, QuickAddSection } from "@/components/servos/quick-add-pane"
+import { QuantityStepper } from "@/components/servos/stepper"
+import { LOW_CAPACITY } from "@/components/servos/suggestion-row"
+import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 /* A time is an outline pill. The chosen time is the filled pill. */
@@ -36,10 +37,10 @@ export function ServiceQuickAdd({
   onAdded: () => void
   onNavigate: () => void
 }) {
-  const { strings: allStrings, locale, timeZone, routes } = useServos()
+  const { locale, timeZone } = useServos()
+  const { strings: allStrings, routes } = useBooking()
   const strings = allStrings.cart
   const booking = useServiceBooking(service, {
-    openCartOnAdd: false,
     range: { startDate: visit.startDate, endDate: visit.endDate },
     initialGuestCount: visit.guests,
   })
@@ -70,7 +71,9 @@ export function ServiceQuickAdd({
         </>
       }
       description={service.short_description}
-      error={booking.error}
+      error={
+        booking.error?.message ?? (booking.availabilityError ? allStrings.experiences.couldNotLoadTimes : undefined)
+      }
       actionLabel={booking.isAdding ? strings.adding : slot ? strings.addTotal(total) : strings.chooseTime}
       actionDisabled={!slot || booking.isAdding}
       onAction={() => void handleAdd()}

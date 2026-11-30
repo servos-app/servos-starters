@@ -1,9 +1,19 @@
+import {
+  formatMoment,
+  priceRange,
+  ticketPrices,
+  useAccommodations,
+  useEvent,
+  useEvents,
+  useServos,
+} from "@servos/react"
+
+import { useBooking } from "@/components/servos/booking-provider"
 import { PriceLine } from "@/components/servos/price-line"
 import { TicketSelection } from "@/components/servos/ticket-selection"
 import { Button } from "@/components/ui/button"
 import { Price } from "@/components/ui/price"
 import { useMessages } from "@/i18n/use-locale"
-import { formatMoment, priceRange, ticketPrices, useAccommodations, useEvent, useEvents, useServos } from "@/lib/servos"
 import { Modules } from "@/modules/render"
 
 import { OfferingDetail } from "./offering-detail"
@@ -20,7 +30,8 @@ import {
 } from "./shared"
 
 export function EventsIndex() {
-  const { strings, routes, locale, timeZone } = useServos()
+  const { locale, timeZone } = useServos()
+  const { strings, routes } = useBooking()
   const messages = useMessages()
   const { events, isLoading, error } = useEvents()
 
@@ -48,7 +59,8 @@ export function EventsIndex() {
 }
 
 export function EventDetail({ id, content }: { id: string; content?: OfferingContent | null }) {
-  const { strings, routes, locale, timeZone } = useServos()
+  const { locale, timeZone } = useServos()
+  const { strings, routes } = useBooking()
   const messages = useMessages()
   const { event, error } = useEvent(id)
   const stays = useStayTiles(useAccommodations().accommodations)

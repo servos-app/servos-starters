@@ -1,10 +1,12 @@
 "use client"
 
+import { useTicketSelection, type TicketVariant } from "@servos/react"
+
+import { useAddedHandler, useBooking } from "@/components/servos/booking-provider"
 import { QuantityStepper } from "@/components/servos/stepper"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { useServos, useTicketSelection, type TicketVariant } from "@/lib/servos"
 import { cn } from "@/lib/utils"
 
 export function TicketSelection({
@@ -16,11 +18,11 @@ export function TicketSelection({
   openCartOnAdd?: boolean
   onAdded?: () => void
 }) {
-  const strings = useServos().strings.events
-  const { tickets, namePrefixLength, totalTickets, setQuantity, addToCart, isAdding, error } = useTicketSelection(
-    ticketVariants,
-    { openCartOnAdd, onAdded },
-  )
+  const strings = useBooking().strings.events
+  const handleAdded = useAddedHandler({ openCartOnAdd, onAdded })
+  const selection = useTicketSelection(ticketVariants)
+  const { tickets, namePrefixLength, totalTickets, setQuantity, isAdding, error } = selection
+  const addToCart = () => selection.addToCart().then(handleAdded)
 
   if (ticketVariants.length === 0) {
     return <p className="text-body text-muted-foreground">{strings.noTickets}</p>
@@ -57,7 +59,7 @@ export function TicketSelection({
 
       {error && (
         <Alert variant="destructive" className="text-small">
-          <AlertDescription>{error}</AlertDescription>
+          <AlertDescription>{error.message}</AlertDescription>
         </Alert>
       )}
 

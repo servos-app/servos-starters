@@ -1,9 +1,11 @@
+import { priceRange, useAccommodations, useService, useServices } from "@servos/react"
+
+import { useBooking } from "@/components/servos/booking-provider"
 import { PriceLine } from "@/components/servos/price-line"
 import { ServiceBooking } from "@/components/servos/service-booking"
 import { Button } from "@/components/ui/button"
 import { Price } from "@/components/ui/price"
 import { useMessages } from "@/i18n/use-locale"
-import { priceRange, useAccommodations, useService, useServices, useServos } from "@/lib/servos"
 import { Modules } from "@/modules/render"
 
 import { OfferingDetail } from "./offering-detail"
@@ -20,7 +22,7 @@ import {
 } from "./shared"
 
 export function ExperiencesIndex() {
-  const { strings, routes } = useServos()
+  const { strings, routes } = useBooking()
   const messages = useMessages()
   const { services, isLoading, error } = useServices()
 
@@ -56,7 +58,7 @@ export function ExperiencesIndex() {
 }
 
 export function ExperienceDetail({ id, content }: { id: string; content?: OfferingContent | null }) {
-  const { strings: all, routes } = useServos()
+  const { strings: all, routes } = useBooking()
   const strings = all.experiences
   const messages = useMessages()
   const { service, error } = useService(id)
