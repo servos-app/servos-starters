@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils"
  * <div role="radiogroup" className="flex flex-col border-t border-border">
  *   <ChoiceCard>
  *     <input type="radio" name="room" className="sr-only" checked={picked} onChange={pick} />
- *     <span className="flex-1 text-body">Carpenters Room</span>
+ *     <span className="flex-1 text-body">Classroom Suite</span>
  *   </ChoiceCard>
  * </div>
  * ```

@@ -679,7 +679,7 @@ function Part({
   )
 }
 
-const CHOICES = ["Carpenters Room", "Chimney Room", "Paint Room"]
+const CHOICES = ["Classroom Suite", "Teachers Room", "Garden Room"]
 
 /** A working choice list for the ChoiceCard part. */
 function ChoiceDemo({ name }: { name: string }) {
