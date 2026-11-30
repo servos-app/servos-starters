@@ -1,6 +1,7 @@
 {
   "name": "servos-starters",
   "private": true,
+  "license": "MIT",
   "description": "Website starters for SERVOS customers",
   "workspaces": [
     "starters/*",
