@@ -1,16 +1,9 @@
+import { useAccommodations, useEvents, useOrganization, usePackages, usePasses, useServices } from "@servos/react"
 import { useLoaderData } from "@tanstack/react-router"
 
+import { useBooking } from "@/components/servos/booking-provider"
 import { bookingSections } from "@/config/booking"
 import { useMessages } from "@/i18n/use-locale"
-import {
-  useAccommodations,
-  useEvents,
-  useOrganization,
-  usePackages,
-  usePasses,
-  useServices,
-  useServos,
-} from "@/lib/servos"
 import { OfferingRow } from "@/modules/offerings/component"
 import { StaySearchForm } from "@/modules/stay-search/component"
 
@@ -18,7 +11,7 @@ import { BookingNav } from "./booking-nav"
 
 /** `/book`: the title, the stay search, then one row per section that has something to book. */
 export function BookingHome() {
-  const { strings } = useServos()
+  const { strings } = useBooking()
   const messages = useMessages()
   const { organization } = useOrganization()
   // The site's own name from Sanity first; the SERVOS organization name is the fallback.

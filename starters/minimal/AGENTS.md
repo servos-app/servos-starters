@@ -27,8 +27,7 @@ Each folder may import only from the folders before it. `npm run check` fails on
 
 ```
 components/ui       generic parts: Button, Section, Rows, Price … Only lib/utils.
-lib/servos          the SERVOS kit core. Imports nothing from the site.
-components/servos   the kit's widgets. Only ui, lib/servos and lib/utils.
+components/servos   the booking widgets on @servos/react. Only ui, components/servos and lib/utils.
 components/site     header, footer, links, images, FAQ. Not booking, modules or routes.
 modules             page modules for Sanity pages. Not booking or routes.
 components/booking  the booking pages. Not routes.
@@ -42,14 +41,14 @@ routes              load data and render pages.
 - Studio loads these files too: `src/sanity/**`, `src/modules/*/schema.ts`, `src/modules/studio.ts`, `src/config/*`, `src/i18n/config.ts`, `src/lib/catalog.ts`, `src/lib/servos-client.ts`. Use relative imports in them, not `@/`.
 - The site must not import Studio code. Schemas go in `src/modules/studio.ts`, never in `src/modules/index.tsx`.
 - Write GROQ with `defineQuery` in `src/sanity/queries.ts`, or as a module's `query.ts`. Run `npm run typegen` after a schema or query change. Do not edit `src/sanity/types.ts` or `src/routeTree.gen.ts`.
-- Do not edit `src/lib/servos/`. It is the SERVOS kit's core.
-- Booking pages live in `src/components/booking/` and are built from the kit's widgets in `src/components/servos/`. Put page layout in `booking/`, not in the kit.
+- Data, booking state and the cart come from `@servos/react`. It has no text, routes or UI state: the widgets' text goes in `src/components/servos/strings/`, their addresses in `routes.ts`, and the open cart and shared stay search in `BookingProvider`.
+- Booking pages live in `src/components/booking/` and are built from the widgets in `src/components/servos/`. Put page layout in `booking/`, not in the widgets.
 - Every page with a language lives under `src/routes/$locale/`. Give each route a `head()` that calls `seoHead()` from `src/lib/seo.ts`.
 - UI text goes in `src/i18n/messages/`. Add the key to `en.ts` first; the other languages must match it.
 
 ## Design
 
-The look follows one design system, defined in `src/styles/theme.css`. Every component follows it, the SERVOS kit components included. Open `/design` in development to see every token and part, with its import line.
+The look follows one design system, defined in `src/styles/theme.css`. Every component follows it, the booking widgets included. Open `/design` in development to see every token and part, with its import line.
 
 `npm run check` enforces the rules below that a machine can see: raw text sizes, bold, raw colours, shadows, `transition-all`, sizes on buttons, Tailwind's own lints and the folder imports. Each problem prints as `file:line:column`.
 
@@ -59,7 +58,7 @@ The look follows one design system, defined in `src/styles/theme.css`. Every com
 - **Colour tokens only.** `bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-secondary`. Grey bands and black sections are `<Section tone="band">` and `<Section tone="dark">`. No other colours. `black` and `white` only on photos: the shade under text on a photo, and the `light` button.
 - **Square corners.** No `rounded-*` except `rounded-full` for dots, avatars and round icon buttons, and `rounded-button` (pills).
 - **No shadows, no card boxes.** A card is a photo with text under it, on the page background. Group things with space and 1px lines (`border-t`, `divide-y`), not with filled boxes.
-- **Buttons** come from `@/components/ui/button`. The kit imports it from there too. `outline` is the normal button. `default` (filled) is for the one main action in a booking step. `link` is underlined text. Every text button has one height and sentence case. Do not pass a size to a text button, and do not add height, padding, text size or `uppercase` classes. Round icon buttons use `icon`, or `icon-sm` for steppers and close buttons in panels.
+- **Buttons** come from `@/components/ui/button`. The booking widgets import it from there too. `outline` is the normal button. `default` (filled) is for the one main action in a booking step. `link` is underlined text. Every text button has one height and sentence case. Do not pass a size to a text button, and do not add height, padding, text size or `uppercase` classes. Round icon buttons use `icon`, or `icon-sm` for steppers and close buttons in panels.
 - **Fields** are a `text-micro` label above a value, with a 1px line under it (`border-b border-input`). No boxes around fields.
 - **Photos** are square-cornered and fill their frame (`object-cover`). Rooms use 4:3, portrait cards 4:5.
 - **Spacing.** Page edge `px-gutter` (inside `container`), between columns and cards `gap-grid`. Sections are far apart; rows inside a section are close.

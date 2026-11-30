@@ -1,7 +1,10 @@
+import { formatMoment, useServos, type Accommodation, type StayOfferState } from "@servos/react"
+
+import { useBooking } from "@/components/servos/booking-provider"
+import { stayUnavailableText } from "@/components/servos/stay-labels"
 import { Button } from "@/components/ui/button"
 import { Price } from "@/components/ui/price"
 import { Skeleton } from "@/components/ui/skeleton"
-import { formatMoment, useServos, type Accommodation, type StayOfferState } from "@/lib/servos"
 import { cn } from "@/lib/utils"
 
 const SCARCE_ROOMS = 2
@@ -29,7 +32,8 @@ export function StayOffer({
   prominent?: boolean
   className?: string
 }) {
-  const { locale, timeZone, strings: allStrings } = useServos()
+  const { locale, timeZone } = useServos()
+  const { strings: allStrings } = useBooking()
   const strings = allStrings.stays
 
   if (isSearching) {
@@ -96,7 +100,9 @@ export function StayOffer({
   if (offerState.status === "unavailable") {
     return (
       <div className={cn("flex flex-col gap-4", className)}>
-        <p className="text-small text-muted-foreground">{offerState.reason}</p>
+        <p className="text-small text-muted-foreground">
+          {stayUnavailableText(offerState.reason, accommodation, strings)}
+        </p>
         {onChooseDates && (
           <Button type="button" variant="outline" className="w-full md:w-auto md:self-start" onClick={onChooseDates}>
             {strings.changeDates}

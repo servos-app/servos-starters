@@ -1,5 +1,6 @@
+import type { ServosClient } from "@servos/react/server"
+
 import type { BookingSection } from "../config/booking"
-import type { ServosClient } from "./servos/client"
 
 export interface CatalogEntry {
   id: string

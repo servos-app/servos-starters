@@ -1,10 +1,13 @@
 "use client"
 
+import { type StaySearchParams } from "@servos/react"
+
+import { useBooking } from "@/components/servos/booking-provider"
 import { StayOffer } from "@/components/servos/stay-offer"
 import { StaySearchBar } from "@/components/servos/stay-search-bar"
+import { useStayBooking, type StayBookingState } from "@/components/servos/use-stay-booking"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Skeleton } from "@/components/ui/skeleton"
-import { useServos, useStayBooking, type StayBookingState, type StaySearchParams } from "@/lib/servos"
 import { cn } from "@/lib/utils"
 
 export function StayBooking({
@@ -34,7 +37,7 @@ export function StayBooking({
 }
 
 export function StayBookingPanel({ booking, className }: { booking: StayBookingState; className?: string }) {
-  const strings = useServos().strings.stays
+  const strings = useBooking().strings.stays
   const { accommodation, loadError } = booking
 
   if (loadError) {

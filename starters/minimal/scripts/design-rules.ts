@@ -2,7 +2,7 @@
  * The design-system rules that TypeScript cannot see. `scripts/check-design.ts` runs them on every file
  * in src; `scripts/design-rules.test.ts` shows each rule at work.
  *
- * Class rules (Tailwind classes in src, not in src/sanity or src/lib/servos):
+ * Class rules (Tailwind classes in src, not in src/sanity):
  *   text-size     Use a type role (text-display … text-micro), not text-sm, text-lg or text-[17px].
  *   font-weight   Nothing on this site is bold: no font-medium, font-semibold or font-bold.
  *   transition    Name the properties, for example transition-[opacity,transform]. No transition-all.
@@ -18,8 +18,7 @@
  *
  * Import rules (each folder may only import from the folders below it):
  *   components/ui       components/ui and lib/utils only
- *   lib/servos          lib/servos only
- *   components/servos   components/ui, components/servos, lib/servos and lib/utils only
+ *   components/servos   components/ui, components/servos and lib/utils only (and @servos/react)
  *   components/site     not components/booking, modules (types are allowed) or routes
  *   modules             not components/booking or routes
  *   components/booking  not routes
@@ -43,13 +42,9 @@ const LAYERS: Record<string, Layer> = {
     only: ["components/ui", "lib/utils"],
     why: "ui parts are generic. Pass text, links and data in as props.",
   },
-  "lib/servos": {
-    only: ["lib/servos"],
-    why: "The SERVOS kit core does not know about the site.",
-  },
   "components/servos": {
-    only: ["components/ui", "components/servos", "lib/servos", "lib/utils"],
-    why: "Kit widgets use the kit and ui parts only. Pass site things in as props.",
+    only: ["components/ui", "components/servos", "lib/utils"],
+    why: "Booking widgets use @servos/react and ui parts only. Pass site things in as props.",
   },
   "components/site": {
     not: ["components/booking", "modules", "routes"],
@@ -126,7 +121,7 @@ export function checkSource(path: string, original: string, { fix = false } = {}
 
   checkImports(path, code, layerOf(path), report)
 
-  if (!path.startsWith("sanity/") && !path.startsWith("lib/servos/")) {
+  if (!path.startsWith("sanity/")) {
     for (const words of literalWords(code, 0, code.length)) {
       for (const { word, index } of words) {
         const utility = withoutVariants(word)
@@ -154,7 +149,7 @@ export function applyRewrites(text: string, rewrites: Rewrite[]) {
   return result
 }
 
-/** The folder a file belongs to: "components/ui", "lib/servos", "modules" … */
+/** The folder a file belongs to: "components/ui", "lib/utils", "modules" … */
 function layerOf(path: string) {
   const [first, second = ""] = path.replace(/\.tsx?$/, "").split("/")
   return first === "components" || first === "lib" ? `${first}/${second}` : first

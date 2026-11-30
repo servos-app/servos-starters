@@ -1,3 +1,7 @@
+import { formatDay, useAccommodations, useEvents, usePackages, usePasses, useServices } from "@servos/react"
+
+import { useBooking } from "@/components/servos/booking-provider"
+import { type ServosRoutes } from "@/components/servos/routes"
 import { ButtonLink } from "@/components/site/href-link"
 import { OfferingTile, type Tile } from "@/components/site/offering-tile"
 import { ScrollRow } from "@/components/ui/scroll-row"
@@ -5,16 +9,6 @@ import { SectionHeading } from "@/components/ui/section-heading"
 import { isBookingSection, type BookingSection } from "@/config/booking"
 import { languageOf } from "@/i18n/config"
 import { useLocale, useMessages } from "@/i18n/use-locale"
-import {
-  formatDay,
-  useAccommodations,
-  useEvents,
-  usePackages,
-  usePasses,
-  useServices,
-  useServos,
-  type ServosRoutes,
-} from "@/lib/servos"
 
 import type { ModuleProps } from "../types"
 
@@ -63,7 +57,7 @@ const sections: Record<BookingSection, (props: Selection & { routes: ServosRoute
     return select(usePasses().passes, selection)?.map((r) => tile(r, routes.pass(r.public_id)))
   },
   events: function useEventTiles({ routes, ...selection }) {
-    const locale = languageOf(useLocale()).servos
+    const locale = languageOf(useLocale()).intl
     return select(useEvents().events, selection)?.map((r) =>
       tile(r, routes.event(r.public_id), formatDay(r.dtstart.slice(0, 10), locale, { day: "numeric", month: "long" })),
     )
@@ -86,7 +80,7 @@ export function OfferingRow({
   section: BookingSection
   selection: Selection
 }) {
-  const { routes } = useServos()
+  const { routes } = useBooking()
   const messages = useMessages()
   const tiles = sections[section]({ ...selection, routes })
   const wide = WIDE.has(section)

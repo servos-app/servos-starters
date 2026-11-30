@@ -12,7 +12,7 @@ type HrefLinkProps = ComponentPropsWithoutRef<"a"> & { href: string }
  *
  * Sanity links and the SERVOS kit hand over finished addresses ("/nb/book/stays?adults=2").
  * TanStack's <Link> wants route ids and params instead, so this component takes the address
- * as it is. It is also the kit's `linkComponent`.
+ * as it is. It is also BookingProvider's `linkComponent`.
  */
 export const HrefLink = forwardRef<HTMLAnchorElement, HrefLinkProps>(function HrefLink(
   { href, onClick, onMouseEnter, onFocus, target, rel, children, ...props },

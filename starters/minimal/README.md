@@ -3,10 +3,10 @@
 A website for a hotel or venue that sells through SERVOS.
 
 - Editors build pages from modules in Sanity Studio.
-- The booking pages live in this starter (`src/components/booking/`). The SERVOS kit supplies the data, the booking widgets and the cart.
+- The booking pages and widgets live in this starter (`src/components/booking/`, `src/components/servos/`). `@servos/react` supplies the data, the booking state and the cart.
 - Every address has a language: `/nb/...`, `/en/...`.
 
-Stack: TanStack Start, React 19, Tailwind CSS 4, Sanity, the SERVOS booking kit, Zustand.
+Stack: TanStack Start, React 19, Tailwind CSS 4, Sanity, `@servos/react`, Zustand.
 
 ## Start
 
@@ -45,22 +45,20 @@ src/
   sanity/       documents, objects, Studio structure, queries, generated types, sync/ (the SERVOS sync)
   components/
     ui/         generic parts: Button, Section, Rows, Price, Accordion … (see /design)
-    servos/     the SERVOS kit's widgets: search, date picker, booking panels, cart
+    servos/     the booking widgets: search, date picker, booking panels, cart, their text and addresses
     site/       header, footer, menu, images, links, FAQ
     booking/    the booking pages: the /book overview, the lists and the detail pages
-  lib/
-    servos/     the SERVOS kit's core: data, hooks, cart. Do not edit
   stores/       Zustand stores for site UI state (the mobile menu)
 scripts/        check-modules.ts, check-design.ts + design-rules.ts, seed.ts, sync-offerings.ts
 ```
 
-State has three owners. The URL owns the language and the page. The SERVOS kit owns the cart and the stay search. Zustand owns the site's own UI state.
+State has three owners. The URL owns the language and the page. `@servos/react` owns the cart. `BookingProvider` (`src/components/servos/booking-provider.tsx`) owns the stay search and whether the cart is open. Zustand owns the site's own UI state.
 
 ## Design system
 
 Open http://localhost:3000/design while `npm run dev` runs. It shows every colour, type role, spacing token, curve and part, with the line to import it. It reads the live tokens, so it always matches `theme.css`. A production build answers 404 there.
 
-**Change the look** in `src/styles/theme.css`. It holds the font, colours, corner radius, spacing, type roles and motion curves. The SERVOS kit reads the same tokens, so the booking pages and the cart change too.
+**Change the look** in `src/styles/theme.css`. It holds the font, colours, corner radius, spacing, type roles and motion curves. The booking widgets read the same tokens, so the booking pages and the cart change too.
 
 The font is Lateral, the SERVOS font. Check that its licence covers the customer's site, or set another font in `theme.css`.
 
@@ -153,7 +151,7 @@ Modules with a "Background" field can sit on black.
 2. Add `src/i18n/messages/<code>.ts` and register it in `src/i18n/messages/index.ts`.
 3. Restart Studio. It shows a front page, navigation and pages for the new language.
 
-The SERVOS API sends offering names in one language. The kit's own text exists in `en` and `nb`. Set `servos` in `config.ts` to the closest one.
+The SERVOS API sends offering names in one language. The booking widgets' own text (`src/components/servos/strings/`) exists in `en` and `nb`. Set `servos` in `config.ts` to the closest one, or add the language there.
 
 ## Offerings sync
 
@@ -176,11 +174,11 @@ The sync writes `language` and `servos.*` and nothing else. It never deletes. An
 
 Document ids are `offering-<section>-<SERVOS id>-<language>`. The site reads one with `OFFERING_QUERY` from `src/sanity/queries.ts`.
 
-## The SERVOS kit
+## SERVOS booking
 
-`src/lib/servos/` is the kit's core: the API client, the hooks and the cart. Do not edit it.
+`@servos/react` from npm is the core: the API client, the data and booking hooks and the cart. It has no text, styles or routes. Update it with `npm update @servos/react`.
 
-`src/components/servos/` holds the kit's widgets, restyled for this starter. Edit them as you need. The pages in `src/components/booking/` put them together.
+`src/components/servos/` holds the booking widgets built on it, with their text (`strings/`), their addresses (`routes.ts`) and `BookingProvider`. Edit them as you need. The pages in `src/components/booking/` put them together.
 
 ## Scripts
 

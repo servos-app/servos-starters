@@ -1,32 +1,33 @@
 "use client"
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { useState } from "react"
-
-import { CartCountdown } from "@/components/servos/cart-countdown"
-import { CartItemCard, CartPackageCard } from "@/components/servos/cart-item-card"
-import { EventQuickAdd } from "@/components/servos/event-quick-add"
-import { PushPane } from "@/components/servos/push-pane"
-import { ServiceQuickAdd } from "@/components/servos/service-quick-add"
-import { pressable } from "@/components/servos/shared"
-import { SuggestionRow } from "@/components/servos/suggestion-row"
-import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import {
   formatDayRange,
   formatMoment,
   priceRange,
   ticketPrices,
   useCart,
-  useCartSuggestions,
   useServos,
   type Cart,
   type CartItem,
   type CartPackage,
-  type CartStrings,
   type Service,
   type ServosEvent,
-} from "@/lib/servos"
+} from "@servos/react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { useState } from "react"
+
+import { useBooking } from "@/components/servos/booking-provider"
+import { CartCountdown } from "@/components/servos/cart-countdown"
+import { CartItemCard, CartPackageCard } from "@/components/servos/cart-item-card"
+import { EventQuickAdd } from "@/components/servos/event-quick-add"
+import { PushPane } from "@/components/servos/push-pane"
+import { ServiceQuickAdd } from "@/components/servos/service-quick-add"
+import { pressable } from "@/components/servos/shared"
+import { type CartStrings } from "@/components/servos/strings/cart"
+import { SuggestionRow } from "@/components/servos/suggestion-row"
+import { useCartSuggestions } from "@/components/servos/use-cart-suggestions"
+import { Button } from "@/components/ui/button"
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
 
 type QuickAdd = { kind: "event"; event: ServosEvent } | { kind: "service"; service: Service }
@@ -56,8 +57,9 @@ function servicePriceLabel(service: Service, strings: CartStrings) {
 }
 
 export function CartSheet() {
-  const strings = useServos().strings.cart
-  const { cart, isOpen, close, removeItem, removePackage } = useCart()
+  const { strings: allStrings, cartOpen: isOpen, closeCart: close } = useBooking()
+  const strings = allStrings.cart
+  const { cart, removeItem, removePackage } = useCart()
   const suggestions = useCartSuggestions()
   const reduceMotion = useReducedMotion()
   const [error, setError] = useState<string | null>(null)
@@ -145,7 +147,7 @@ function CartPane({
   onQuickAdd: (next: QuickAdd) => void
   onClose: () => void
 }) {
-  const strings = useServos().strings.cart
+  const strings = useBooking().strings.cart
   const { refresh } = useCart()
   const items = cart?.items ?? []
   const hasItems = items.length > 0
@@ -196,7 +198,7 @@ function CartPane({
 }
 
 function CartEmpty({ onClose }: { onClose: () => void }) {
-  const strings = useServos().strings.cart
+  const strings = useBooking().strings.cart
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-10">
@@ -271,7 +273,8 @@ function CartSuggestions({
   onQuickAdd: (next: QuickAdd) => void
   onClose: () => void
 }) {
-  const { strings: allStrings, locale, timeZone } = useServos()
+  const { locale, timeZone } = useServos()
+  const { strings: allStrings } = useBooking()
   const strings = allStrings.cart
   const { visit, events, services, count } = suggestions
   if (!visit || count === 0) return null
@@ -307,7 +310,8 @@ function CartSuggestions({
 }
 
 function StaySuggestion({ suggestions, onClose }: { suggestions: Suggestions; onClose: () => void }) {
-  const { strings: allStrings, locale, routes } = useServos()
+  const { locale } = useServos()
+  const { strings: allStrings, routes } = useBooking()
   const strings = allStrings.cart
   const { visit, stays, stayNight } = suggestions
   const stayOffer = stays[0]
@@ -329,7 +333,7 @@ function StaySuggestion({ suggestions, onClose }: { suggestions: Suggestions; on
 }
 
 function CartFooter({ cart }: { cart: Cart }) {
-  const strings = useServos().strings.cart
+  const strings = useBooking().strings.cart
   const { trackBeginCheckout } = useCart()
   const { totals } = cart
 

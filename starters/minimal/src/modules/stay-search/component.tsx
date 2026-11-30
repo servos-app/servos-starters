@@ -1,10 +1,11 @@
+import { useAccommodations, type StaySearchParams } from "@servos/react"
 import { useRouter } from "@tanstack/react-router"
 import { useState } from "react"
 
+import { useBooking, useSharedStaySearch } from "@/components/servos/booking-provider"
 import { StaySearchBar } from "@/components/servos/stay-search-bar"
 import { Section } from "@/components/ui/section"
 import { useMessages } from "@/i18n/use-locale"
-import { useAccommodations, useServos, useSharedStaySearch, type StaySearchParams } from "@/lib/servos"
 
 import type { ModuleProps } from "../types"
 
@@ -31,7 +32,7 @@ export function StaySearch({ heading, text }: ModuleProps<"module.staySearch">) 
 export function StaySearchForm() {
   const router = useRouter()
   const messages = useMessages()
-  const { routes } = useServos()
+  const { routes } = useBooking()
   const { params, search } = useSharedStaySearch()
   const { accommodations = [] } = useAccommodations()
   const [datesOpen, setDatesOpen] = useState(false)

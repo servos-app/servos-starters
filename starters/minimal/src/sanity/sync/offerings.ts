@@ -12,10 +12,10 @@
  * and the server route all import it.
  */
 import type { Mutation, SanityClient } from "@sanity/client"
+import type { ServosClient } from "@servos/react/server"
 
 import { bookingSections, type BookingSection } from "../../config/booking"
 import { listOfferings, type CatalogEntry } from "../../lib/catalog"
-import type { ServosClient } from "../../lib/servos/client"
 
 export interface SyncOptions {
   /** A Sanity client that can write: the Studio user's, the CLI user's or one with a token. */

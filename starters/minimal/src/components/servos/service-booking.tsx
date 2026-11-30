@@ -1,7 +1,9 @@
+import { formatDay, formatMoment, toDateParam, useServiceBooking, useServos, type Service } from "@servos/react"
 import { Loader2 } from "lucide-react"
 import { useState } from "react"
 import { nb } from "react-day-picker/locale/nb"
 
+import { useAddedHandler, useBooking } from "@/components/servos/booking-provider"
 import { Stepper } from "@/components/servos/stepper"
 import { LOW_CAPACITY } from "@/components/servos/suggestion-row"
 import { Alert, AlertDescription } from "@/components/ui/alert"
@@ -9,7 +11,6 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { FieldButton, FieldGroup } from "@/components/ui/field-button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { formatDay, formatMoment, toDateParam, useServiceBooking, useServos, type Service } from "@/lib/servos"
 import { cn } from "@/lib/utils"
 
 type OpenField = "option" | "staff" | "date" | "time" | "guests" | null
@@ -50,12 +51,11 @@ export function ServiceBooking({
   openCartOnAdd?: boolean
   onAdded?: () => void
 }) {
-  const strings = useServos().strings.experiences
-  const booking = useServiceBooking(service, {
-    openCartOnAdd,
-    onAdded,
-    initialVariantId: variantId,
-  })
+  const strings = useBooking().strings.experiences
+  const handleAdded = useAddedHandler({ openCartOnAdd, onAdded })
+  const raw = useServiceBooking(service, { initialVariantId: variantId })
+  const booking = { ...raw, add: () => raw.add().then(handleAdded) }
+  const error = raw.error?.message ?? (raw.availabilityError ? strings.couldNotLoadTimes : undefined)
   const [openField, setOpenField] = useState<OpenField>(null)
 
   if (!booking.variant) {
@@ -78,9 +78,9 @@ export function ServiceBooking({
         {booking.isShared && <GuestsField booking={booking} control={control("guests")} />}
       </FieldGroup>
 
-      {booking.error && (
+      {error && (
         <Alert variant="destructive">
-          <AlertDescription>{booking.error}</AlertDescription>
+          <AlertDescription>{error}</AlertDescription>
         </Alert>
       )}
 
@@ -90,7 +90,7 @@ export function ServiceBooking({
 }
 
 function OptionField({ booking, control }: { booking: Booking; control: FieldControl }) {
-  const strings = useServos().strings.experiences
+  const strings = useBooking().strings.experiences
   const { variant } = booking
 
   return (
@@ -123,7 +123,7 @@ function OptionField({ booking, control }: { booking: Booking; control: FieldCon
 }
 
 function StaffField({ booking, control }: { booking: Booking; control: FieldControl }) {
-  const strings = useServos().strings.experiences
+  const strings = useBooking().strings.experiences
 
   return (
     <Popover open={control.open} onOpenChange={control.onOpenChange}>
@@ -156,7 +156,7 @@ function StaffField({ booking, control }: { booking: Booking; control: FieldCont
 }
 
 function DateField({ booking, control }: { booking: Booking; control: FieldControl }) {
-  const { strings: allStrings, locale } = useServos()
+  const { strings: allStrings, language } = useBooking()
   const strings = allStrings.experiences
   const dayLabel = useDayLabel(booking.date)
 
@@ -178,7 +178,7 @@ function DateField({ booking, control }: { booking: Booking; control: FieldContr
           mode="single"
           weekStartsOn={1}
           showOutsideDays={false}
-          locale={CALENDAR_LOCALES[locale]}
+          locale={CALENDAR_LOCALES[language]}
           month={booking.month}
           onMonthChange={booking.setMonth}
           selected={booking.date ?? undefined}
@@ -197,7 +197,7 @@ function DateField({ booking, control }: { booking: Booking; control: FieldContr
 }
 
 function TimeField({ booking, control }: { booking: Booking; control: FieldControl }) {
-  const strings = useServos().strings.experiences
+  const strings = useBooking().strings.experiences
   const timeOf = useTimeLabel()
   const { date, slot } = booking
 
@@ -247,7 +247,7 @@ function TimeField({ booking, control }: { booking: Booking; control: FieldContr
 }
 
 function GuestsField({ booking, control }: { booking: Booking; control: FieldControl }) {
-  const strings = useServos().strings.experiences
+  const strings = useBooking().strings.experiences
 
   return (
     <Popover open={control.open} onOpenChange={control.onOpenChange}>
@@ -272,7 +272,7 @@ function GuestsField({ booking, control }: { booking: Booking; control: FieldCon
 }
 
 function BookingSummary({ booking, onShow }: { booking: Booking; onShow: (field: OpenField) => void }) {
-  const strings = useServos().strings.experiences
+  const strings = useBooking().strings.experiences
   const timeOf = useTimeLabel()
   const dayLabel = useDayLabel(booking.date)
   const { variant, slot, step, price } = booking

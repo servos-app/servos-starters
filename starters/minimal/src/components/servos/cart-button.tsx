@@ -1,9 +1,10 @@
+import { useCart } from "@servos/react"
 import { ShoppingBag } from "lucide-react"
 import { forwardRef, type ComponentPropsWithoutRef } from "react"
 
+import { useBooking } from "@/components/servos/booking-provider"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { useCart, useServos } from "@/lib/servos"
 import { cn } from "@/lib/utils"
 
 const MAX_DISPLAYED_COUNT = 99
@@ -16,8 +17,9 @@ export const CartButton = forwardRef<HTMLButtonElement, ComponentPropsWithoutRef
   { className, onClick, ...props },
   ref,
 ) {
-  const strings = useServos().strings.cart
-  const { cart, open } = useCart()
+  const { strings: allStrings, openCart: open } = useBooking()
+  const strings = allStrings.cart
+  const { cart } = useCart()
   const count = cart?.total_quantity ?? 0
 
   return (

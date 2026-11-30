@@ -1,6 +1,7 @@
+import type { Media } from "@servos/react"
+
 import { SanityImage } from "@/components/site/sanity-image"
 import { FadeImage, MediaFrame } from "@/components/ui/media"
-import type { Media } from "@/lib/servos"
 import type { ImageData } from "@/modules/types"
 
 /** A photo from SERVOS (`media`) or from Sanity (`image`). Sanity photos win when an editor adds them. */

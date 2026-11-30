@@ -1,7 +1,9 @@
+import { useEvent } from "@servos/react"
+
+import { useBooking } from "@/components/servos/booking-provider"
 import { TicketSelection } from "@/components/servos/ticket-selection"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Skeleton } from "@/components/ui/skeleton"
-import { useEvent, useServos } from "@/lib/servos"
 import { cn } from "@/lib/utils"
 
 export function EventTickets({
@@ -15,7 +17,7 @@ export function EventTickets({
   onAdded?: () => void
   className?: string
 }) {
-  const strings = useServos().strings.events
+  const strings = useBooking().strings.events
   const { event, error } = useEvent(eventId)
 
   if (error) {

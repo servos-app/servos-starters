@@ -1,5 +1,5 @@
+import { useBooking } from "@/components/servos/booking-provider"
 import { Stepper as BaseStepper } from "@/components/ui/stepper"
-import { useServos } from "@/lib/servos"
 
 /** A labelled row with a stepper on the right: "Adults · 18 and over   − 2 +". */
 export function Stepper({
@@ -39,6 +39,6 @@ export function QuantityStepper({
   min: number
   max: number
 }) {
-  const strings = useServos().strings.search
+  const strings = useBooking().strings.search
   return <BaseStepper {...props} decreaseLabel={strings.fewer(subject)} increaseLabel={strings.more(subject)} />
 }

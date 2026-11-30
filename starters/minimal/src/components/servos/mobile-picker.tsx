@@ -1,9 +1,9 @@
 import { ChevronLeft, X } from "lucide-react"
 import type { ReactNode, Ref } from "react"
 
+import { useBooking } from "@/components/servos/booking-provider"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer"
-import { useServos } from "@/lib/servos"
 import { cn } from "@/lib/utils"
 
 export const PICKER_DRAWER =
@@ -31,7 +31,7 @@ export function MobilePicker({
 }
 
 export function PickerCloseButton() {
-  const strings = useServos().strings.search
+  const strings = useBooking().strings.search
 
   return (
     <DrawerClose className={buttonVariants({ variant: "outline", size: "icon" })}>
@@ -64,7 +64,7 @@ export function PickerPage({
   actionDisabled?: boolean
   onAction: () => void
 }) {
-  const strings = useServos().strings.search
+  const strings = useBooking().strings.search
 
   return (
     <>

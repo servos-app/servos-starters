@@ -1,11 +1,11 @@
 import { createFileRoute, notFound } from "@tanstack/react-router"
 
 import { bookingPages } from "@/components/booking/pages"
+import { resolveStrings } from "@/components/servos/strings"
 import { isBookingSection } from "@/config/booking"
 import { everyLocale } from "@/i18n/alternates"
 import { languageOf } from "@/i18n/config"
 import { layoutFrom, seoHead, titleWith } from "@/lib/seo"
-import { resolveStrings } from "@/lib/servos/strings"
 
 export const Route = createFileRoute("/$locale/book/$section/")({
   beforeLoad: ({ params }) => {

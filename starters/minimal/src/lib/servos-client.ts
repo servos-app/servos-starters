@@ -1,5 +1,6 @@
+import { createClient } from "@servos/react/server"
+
 import { env } from "../config/env"
-import { createClient } from "./servos/client"
 
 /**
  * The SERVOS Storefront API client for code outside React:

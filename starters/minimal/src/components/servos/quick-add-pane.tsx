@@ -1,9 +1,11 @@
+import { type Media } from "@servos/react"
 import { ChevronLeft } from "lucide-react"
 import type { ReactNode } from "react"
 
+import { useBooking } from "@/components/servos/booking-provider"
+import { Link } from "@/components/servos/link"
 import { pressable } from "@/components/servos/shared"
 import { Button } from "@/components/ui/button"
-import { Link, useServos, type Media } from "@/lib/servos"
 import { cn } from "@/lib/utils"
 
 export function QuickAddPane({
@@ -33,7 +35,7 @@ export function QuickAddPane({
   detailsHref: string
   onNavigate: () => void
 }) {
-  const strings = useServos().strings.cart
+  const strings = useBooking().strings.cart
 
   return (
     <>

@@ -1,7 +1,7 @@
 import type { Mutation, SanityClient } from "@sanity/client"
+import type { ServosClient } from "@servos/react/server"
 import { describe, expect, it } from "vitest"
 
-import type { ServosClient } from "../../lib/servos/client"
 import { offeringDocumentId, offeringMetadataId, syncOfferings, type ServosLink } from "./offerings"
 
 type Record = { public_id: string; name: string }

@@ -1,9 +1,10 @@
 "use client"
 
+import { useAccommodations } from "@servos/react"
 import { useState } from "react"
 
+import { useSharedStaySearch } from "@/components/servos/booking-provider"
 import { StaySearchBar } from "@/components/servos/stay-search-bar"
-import { useAccommodations, useSharedStaySearch } from "@/lib/servos"
 
 const FALLBACK_MAX_GUESTS = 10
 
